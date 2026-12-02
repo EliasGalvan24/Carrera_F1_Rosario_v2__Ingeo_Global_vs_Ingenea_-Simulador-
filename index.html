@@ -1,0 +1,3772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="neon_noir">
+  <title>Gran Premio Rosario F1 · INGENEA vs INGEO GLOBAL</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100;200;300;400;500;600;700;800&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.9.17/build/Tone.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Neon Noir core palette */
+      --background: #0a0a12;
+      --surface-container-low: #111118;
+      --surface-container: #141422;
+      --surface-container-high: #1e1e30;
+
+      --on-surface: #e8e0f0;
+      --on-surface-variant: #a098b0;
+
+      --outline: #5a5068;
+      --outline-variant: #302840;
+
+      --primary: #ff2d78;
+      --on-primary: #1a0010;
+      --primary-container: #b3004e;
+      --on-primary-container: #ffe0ec;
+      --secondary: #00ffcc;
+      --on-secondary: #001a14;
+      --tertiary: #ffe04a;
+      --error: #ff4444;
+      --on-error: #1a0000;
+
+      --data-1: #ff2d78;
+      --data-2: #00ffcc;
+      --data-3: #ffe04a;
+      --data-4: #b388ff;
+      --data-context: #6e6680;
+
+      --font-headline: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --glow-text: 0 0 8px currentColor;
+      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 35%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 50%, transparent);
+      --neon-border-cyan: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+      --neon-border-cyan-lit: 1px solid color-mix(in srgb, var(--secondary) 60%, transparent);
+      --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
+      --neon-inset-cyan: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+      --glow-line: drop-shadow(0 0 4px currentColor);
+      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px);
+
+      /* 2. Brand & Rosario 3D Scene Tokens */
+      --brand-ingenea-navy: #0a2240;
+      --brand-ingenea-cyan: #00d4e5;
+      --brand-ingenea-white: #ffffff;
+      --brand-ingeo-red: #e11d2a;
+      --brand-ingeo-black: #111317;
+      --brand-ingeo-white: #ffffff;
+
+      --scene-sky-top: #090d1a;
+      --scene-sky-horizon: #1b2238;
+      --scene-parana-water: #0d2b3e;
+      --scene-asphalt: #1b1d26;
+      --scene-curb-light: #e8e0f0;
+      --scene-monumento: #d6cfc2;
+      --scene-parque-brick: #9c4a38;
+      --scene-foliage-purple: #6b469c;
+      --scene-foliage-green: #245946;
+      --scene-flag-blue: #4aa3df;
+      --scene-gold: #f5c242;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #00ffcc;
+      --warning: #ffe04a;
+      --focus: #00ffcc;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      --hud-backdrop: color-mix(in srgb, var(--background) 84%, transparent);
+      --modal-backdrop: color-mix(in srgb, var(--background) 88%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--secondary) 14%, transparent);
+      --pink-tint: color-mix(in srgb, var(--primary) 16%, transparent);
+      --warn-tint: color-mix(in srgb, var(--tertiary) 14%, transparent);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: var(--scanlines);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Header */
+    .command-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .brand-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+
+    .page-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: var(--on-surface);
+    }
+
+    .page-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .credit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--on-surface);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      color: var(--primary);
+      border: var(--neon-border-lit);
+      box-shadow: var(--neon-inset);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      text-shadow: var(--glow-text);
+      background: var(--pink-tint);
+    }
+
+    .btn-secondary {
+      color: var(--secondary);
+      border: var(--neon-border-cyan-lit);
+      box-shadow: var(--neon-inset-cyan);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      text-shadow: var(--glow-text);
+      background: var(--cyan-tint);
+    }
+
+    .btn-warning {
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 50%, transparent);
+    }
+
+    .btn-warning:hover:not(:disabled) {
+      border-color: var(--tertiary);
+      background: var(--warn-tint);
+    }
+
+    .btn-active-cyan {
+      background: var(--cyan-tint);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .btn-active-pink {
+      background: var(--pink-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    /* Main Asymmetric Grid */
+    .race-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .race-workspace * {
+      min-width: 0;
+    }
+
+    .stage-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* 3D Viewport */
+    .viewport-card {
+      position: relative;
+      background: var(--surface-container-low);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      min-height: 490px;
+      height: clamp(460px, 60vh, 620px);
+    }
+
+    #three-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #three-canvas:active {
+      cursor: grabbing;
+    }
+
+    .viewport-hud-top {
+      position: absolute;
+      top: var(--space-md);
+      left: var(--space-md);
+      right: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      pointer-events: none;
+    }
+
+    .hud-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      pointer-events: auto;
+    }
+
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--hud-backdrop);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hud-badge.is-cyan {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .hud-badge.is-pink {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hud-badge.is-warn {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .countdown-banner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--hud-backdrop);
+      border: var(--neon-border-lit);
+      box-shadow: var(--glow-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-xl);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .countdown-banner.is-visible {
+      display: flex;
+    }
+
+    .lights-row {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    .start-light {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+    }
+
+    .start-light.is-red {
+      background: var(--error);
+      box-shadow: 0 0 14px var(--error);
+      border-color: var(--on-surface);
+    }
+
+    .start-light.is-green {
+      background: var(--secondary);
+      box-shadow: 0 0 14px var(--secondary);
+      border-color: var(--on-surface);
+    }
+
+    .countdown-text {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+    }
+
+    .sector-toast {
+      position: absolute;
+      top: 4.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--hud-backdrop);
+      border: var(--neon-border-cyan);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .sector-toast.is-visible {
+      opacity: 1;
+    }
+
+    .viewport-hud-bottom {
+      position: absolute;
+      bottom: var(--space-md);
+      left: var(--space-md);
+      right: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      pointer-events: none;
+    }
+
+    .viewport-hud-bottom > * {
+      pointer-events: auto;
+    }
+
+    .showroom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .touch-controls {
+      display: none;
+      width: 100%;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .touch-controls.is-visible {
+      display: flex;
+    }
+
+    .touch-pad {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    .touch-btn {
+      min-width: 56px;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--hud-backdrop);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      user-select: none;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .touch-btn.is-nitro {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .touch-btn.is-gas {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .touch-btn.is-brake {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .touch-btn:active {
+      background: var(--surface-container-high);
+    }
+
+    /* Pre-race Setup Panels */
+    .pre-race-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .neon-panel {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .neon-panel.is-cyan {
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .team-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .team-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .team-card:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .team-card.is-selected-ingenea {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      background: var(--surface-container-high);
+    }
+
+    .team-card.is-selected-ingeo {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      background: var(--surface-container-high);
+    }
+
+    .team-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .team-name {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+
+    .swatch-strip {
+      display: inline-flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+    }
+
+    .swatch-ingenea-1 { background: var(--brand-ingenea-navy); }
+    .swatch-ingenea-2 { background: var(--brand-ingenea-cyan); }
+    .swatch-ingenea-3 { background: var(--brand-ingenea-white); }
+
+    .swatch-ingeo-1 { background: var(--brand-ingeo-red); }
+    .swatch-ingeo-2 { background: var(--brand-ingeo-black); }
+    .swatch-ingeo-3 { background: var(--brand-ingeo-white); }
+
+    .team-meta {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+    }
+
+    .spec-bars {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 96px 1fr 40px;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .bar-track {
+      height: 6px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .bar-fill-cyan {
+      height: 100%;
+      background: var(--secondary);
+    }
+
+    .bar-fill-pink {
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .bar-fill-warn {
+      height: 100%;
+      background: var(--tertiary);
+    }
+
+    /* Mode Selector Row */
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .segmented-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs);
+    }
+
+    .form-select, .form-input {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-bottom: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .form-select {
+      padding-right: var(--space-xl);
+    }
+
+    .launch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .launch-summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Right Satellite Telemetry HUD */
+    .telemetry-panel {
+      background: var(--surface-container);
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .sat-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .sat-online {
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+
+    @container (max-width: 280px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    .kpi-value.is-cyan {
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+
+    .kpi-value.is-pink {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .gps-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .gps-coords {
+      color: var(--secondary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .map-container {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 220px;
+    }
+
+    #gps-minimap {
+      width: 100%;
+      height: 195px;
+      display: block;
+    }
+
+    .timing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .timing-table th, .timing-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timing-table th {
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .timing-table tr.is-player {
+      background: var(--surface-container-high);
+      border-left: 2px solid var(--secondary);
+    }
+
+    /* Modals (Betting & Victory) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 40;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface-container);
+      border: var(--neon-border-lit);
+      box-shadow: var(--glow-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .modal-dialog.is-victory {
+      max-width: 760px;
+      border: var(--neon-border-cyan-lit);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .stake-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .payout-banner {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .linkedin-card {
+      background: var(--surface-container-low);
+      border: var(--neon-border-cyan);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .linkedin-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .status-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .history-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 980px) {
+      .race-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+      }
+      .viewport-card {
+        min-height: 360px;
+        height: 410px;
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+      .command-header {
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="command-header">
+      <div class="brand-title-group">
+        <span class="kicker">Circuito Urbano Rosario · Costanera del Paraná</span>
+        <h1 class="page-title">Gran Premio Rosario F1: INGENEA vs INGEO GLOBAL</h1>
+        <p class="page-subtitle">
+          Duelo de monoplazas 3D frente al Monumento a la Bandera y el Parque de España con telemetría GPS satelital, apuestas GP y música rock sintetizada.
+        </p>
+      </div>
+      <div class="header-actions">
+        <div class="credit-pill" id="credits-badge">
+          <i data-lucide="coins" aria-hidden="true"></i>
+          <span>Créditos: <strong id="credits-value">1000</strong> GP</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="audio-toggle-btn" onclick="toggleAudio()">
+          <i data-lucide="volume-x" aria-hidden="true"></i>
+          <span id="audio-btn-label">Audio Rock: OFF</span>
+        </button>
+        <button type="button" class="btn" id="showroom-return-btn" onclick="returnToShowroom()">
+          <i data-lucide="car-front" aria-hidden="true"></i>
+          <span>Showroom</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="race-workspace">
+      <!-- Primary 3D Stage & Setup -->
+      <section class="stage-column" aria-label="Escenario 3D y Configuración de Carrera">
+        <div class="viewport-card" id="viewport-card">
+          <canvas id="three-canvas" aria-label="Escenario 3D interactivo de Fórmula 1 en Rosario"></canvas>
+
+          <!-- Top HUD Overlay -->
+          <div class="viewport-hud-top">
+            <div class="hud-cluster" id="hud-left-cluster">
+              <span class="hud-badge is-cyan" id="stage-mode-badge">SHOWROOM 3D · ROTACIÓN LIBRE</span>
+              <span class="hud-badge is-hidden" id="race-lap-badge">VUELTA 1 / 2</span>
+              <span class="hud-badge is-pink is-hidden" id="race-pos-badge">POSICIÓN P1</span>
+              <span class="hud-badge is-warn is-hidden" id="roulette-badge">RULETA IA: EQUILIBRADA</span>
+            </div>
+            <div class="hud-cluster" id="hud-right-cluster">
+              <button type="button" class="btn is-hidden" id="cam-cycle-btn" onclick="cycleRaceCamera()">
+                <i data-lucide="video" aria-hidden="true"></i>
+                <span id="cam-label">Cámara: Persecución [C]</span>
+              </button>
+              <button type="button" class="btn is-hidden" id="drive-toggle-btn" onclick="toggleDrivingModeInRace()">
+                <i data-lucide="gamepad-2" aria-hidden="true"></i>
+                <span id="drive-mode-hud-label">Modo: Manual</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Starting Lights / Countdown -->
+          <div class="countdown-banner" id="countdown-banner" aria-live="polite">
+            <div class="lights-row">
+              <span class="start-light" id="light-1"></span>
+              <span class="start-light" id="light-2"></span>
+              <span class="start-light" id="light-3"></span>
+              <span class="start-light" id="light-4"></span>
+              <span class="start-light" id="light-5"></span>
+            </div>
+            <div class="countdown-text" id="countdown-text">PREPARANDO GRILLA…</div>
+          </div>
+
+          <!-- Sector Notification Toast -->
+          <div class="sector-toast" id="sector-toast" aria-live="polite">
+            SECTOR 1 · MONUMENTO A LA BANDERA
+          </div>
+
+          <!-- Bottom HUD Overlay -->
+          <div class="viewport-hud-bottom">
+            <div class="showroom-controls" id="showroom-controls">
+              <button type="button" class="btn btn-active-cyan" id="btn-cam-overview" onclick="setShowroomAngle('overview')">Vista General</button>
+              <button type="button" class="btn" id="btn-cam-wing" onclick="setShowroomAngle('wing')">Alerón y Sponsor</button>
+              <button type="button" class="btn" id="btn-cam-nose" onclick="setShowroomAngle('nose')">Trompa e Isotipo</button>
+              <button type="button" class="btn" id="btn-cam-side" onclick="setShowroomAngle('side')">Perfil Lateral</button>
+              <button type="button" class="btn" id="btn-autorotate" onclick="toggleShowroomSpin()">Auto-Giro: ON</button>
+            </div>
+
+            <div class="touch-controls" id="race-touch-controls">
+              <div class="touch-pad">
+                <button type="button" class="touch-btn" id="touch-left"
+                  onpointerdown="setTouchInput('left', true)" onpointerup="setTouchInput('left', false)" onpointerleave="setTouchInput('left', false)" onpointercancel="setTouchInput('left', false)">◄ IZQ</button>
+                <button type="button" class="touch-btn" id="touch-right"
+                  onpointerdown="setTouchInput('right', true)" onpointerup="setTouchInput('right', false)" onpointerleave="setTouchInput('right', false)" onpointercancel="setTouchInput('right', false)">DER ►</button>
+              </div>
+              <span class="hud-badge" id="controls-hint-badge">Flechas / WASD · Arrastrar pista · [F] Nitro · [C] Cámara</span>
+              <div class="touch-pad">
+                <button type="button" class="touch-btn is-nitro" id="touch-nitro"
+                  onpointerdown="setTouchInput('nitro', true)" onpointerup="setTouchInput('nitro', false)" onpointerleave="setTouchInput('nitro', false)" onpointercancel="setTouchInput('nitro', false)">NITRO [F]</button>
+                <button type="button" class="touch-btn is-brake" id="touch-brake"
+                  onpointerdown="setTouchInput('brake', true)" onpointerup="setTouchInput('brake', false)" onpointerleave="setTouchInput('brake', false)" onpointercancel="setTouchInput('brake', false)">FRENO</button>
+                <button type="button" class="touch-btn is-gas" id="touch-gas"
+                  onpointerdown="setTouchInput('gas', true)" onpointerup="setTouchInput('gas', false)" onpointerleave="setTouchInput('gas', false)" onpointercancel="setTouchInput('gas', false)">GAS ▲</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pre-race Configurator & Showroom Selector -->
+        <div class="pre-race-grid" id="pre-race-panel">
+          <div class="neon-panel is-cyan">
+            <div class="panel-header">
+              <h2 class="panel-title">1. Showroom de Escuderías · Elegí tu Monoplaza 3D</h2>
+              <span class="kicker" id="showroom-brand-callout">INGENEA #07 EN EXPOSICIÓN</span>
+            </div>
+
+            <div class="team-cards-grid">
+              <button type="button" class="team-card is-selected-ingenea" id="card-ingenea" onclick="selectCar('ingenea')">
+                <div class="team-card-top">
+                  <span class="team-name">INGENEA #07</span>
+                  <div class="swatch-strip" aria-label="Colores corporativos INGENEA: azul marino, cian y blanco">
+                    <span class="swatch swatch-ingenea-1"></span>
+                    <span class="swatch swatch-ingenea-2"></span>
+                    <span class="swatch swatch-ingenea-3"></span>
+                  </div>
+                </div>
+                <p class="team-meta">
+                  Chasis en azul marino, turquesa eléctrico y blanco con tipografía <strong>INGENEA</strong> impresa en alerones y pontones.
+                </p>
+                <div class="spec-bars">
+                  <div class="spec-row">
+                    <span>Velocidad</span>
+                    <div class="bar-track"><div class="bar-fill-cyan" style="width: 92%"></div></div>
+                    <span>92</span>
+                  </div>
+                  <div class="spec-row">
+                    <span>Aero / Curva</span>
+                    <div class="bar-track"><div class="bar-fill-cyan" style="width: 94%"></div></div>
+                    <span>94</span>
+                  </div>
+                </div>
+              </button>
+
+              <button type="button" class="team-card" id="card-ingeo" onclick="selectCar('ingeo')">
+                <div class="team-card-top">
+                  <span class="team-name">INGEO GLOBAL #14</span>
+                  <div class="swatch-strip" aria-label="Colores corporativos INGEO GLOBAL: rojo, negro y blanco">
+                    <span class="swatch swatch-ingeo-1"></span>
+                    <span class="swatch swatch-ingeo-2"></span>
+                    <span class="swatch swatch-ingeo-3"></span>
+                  </div>
+                </div>
+                <p class="team-meta">
+                  Librea en rojo carmesí, carbono negro y blanco con marca <strong>INGEO GLOBAL</strong> e isotipo de diana en trompa y aleta.
+                </p>
+                <div class="spec-bars">
+                  <div class="spec-row">
+                    <span>Velocidad</span>
+                    <div class="bar-track"><div class="bar-fill-pink" style="width: 95%"></div></div>
+                    <span>95</span>
+                  </div>
+                  <div class="spec-row">
+                    <span>Aero / Curva</span>
+                    <div class="bar-track"><div class="bar-fill-pink" style="width: 91%"></div></div>
+                    <span>91</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="neon-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">2. Modalidad de Pista, Conducción y Apuesta</h2>
+              <span class="kicker">COSTANERA CENTRAL · 2.4 KM POR VUELTA</span>
+            </div>
+
+            <div class="config-grid">
+              <div class="field-group">
+                <span class="field-label">Modo de Pista</span>
+                <div class="segmented-row">
+                  <button type="button" class="btn btn-active-cyan" id="btn-mode-clean" onclick="setTrackMode('clean')">Solo Circuito</button>
+                  <button type="button" class="btn" id="btn-mode-obstacles" onclick="setTrackMode('obstacles')">Con Obstáculos</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Control de Piloto</span>
+                <div class="segmented-row">
+                  <button type="button" class="btn btn-active-cyan" id="btn-ctrl-manual" onclick="setControlMode('manual')">Manual</button>
+                  <button type="button" class="btn" id="btn-ctrl-ai" onclick="setControlMode('ai')">IA Ruleta</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="laps-select">Distancia del GP</label>
+                <select class="form-select" id="laps-select" onchange="setTotalLaps(this.value)">
+                  <option value="2" selected>2 Vueltas (Sprint Rosario)</option>
+                  <option value="3">3 Vueltas (Gran Premio)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="launch-bar">
+              <div class="launch-summary" id="launch-summary">
+                Piloto: <strong>INGENEA #07</strong> · Pista: <strong>Solo Circuito</strong> · Control: <strong>Manual</strong>
+              </div>
+              <div class="hud-cluster">
+                <button type="button" class="btn btn-warning" onclick="openBetModal()">
+                  <i data-lucide="ticket" aria-hidden="true"></i>
+                  <span>Modal de Apuesta</span>
+                </button>
+                <button type="button" class="btn btn-primary" onclick="openBetModal()">
+                  <i data-lucide="flag" aria-hidden="true"></i>
+                  <span>Apostar y Largar Carrera</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="history-strip" id="history-strip">
+              <span>Carreras completadas: <strong id="hist-races">0</strong></span>
+              <span>Victorias INGENEA: <strong id="hist-ingenea">0</strong></span>
+              <span>Victorias INGEO GLOBAL: <strong id="hist-ingeo">0</strong></span>
+              <span>Récord de vuelta: <strong id="hist-best-lap">--:--.--</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Satellite GPS & Live Telemetry HUD -->
+      <aside class="telemetry-panel" aria-label="Centro de Control Satelital y Telemetría">
+        <div class="panel-header">
+          <h2 class="panel-title">Telemetría Satelital · Rosario</h2>
+          <span class="kicker sat-online" id="sat-link-badge">ARSAT-2 LOCK</span>
+        </div>
+
+        <div class="sat-status-row">
+          <span>Satélites: <strong id="sat-count">11 / 12</strong></span>
+          <span>Latencia: <strong id="sat-ping">14 ms</strong></span>
+          <span>Señal: <strong id="sat-signal">-67 dBm</strong></span>
+        </div>
+
+        <div class="gps-box">
+          <span class="kpi-label">Coordenadas GPS en Tiempo Real (WGS84)</span>
+          <span class="gps-coords" id="gps-coords">-32.94770° S, -60.63050° W</span>
+          <span class="kpi-sub" id="gps-sector">Sector: Monumento Nacional a la Bandera</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <span class="kpi-label">Velocidad</span>
+            <span class="kpi-value is-cyan" id="tel-speed">0 km/h</span>
+            <span class="kpi-sub" id="tel-gear">Marcha: N · 4,200 RPM</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Nitro / ERS</span>
+            <span class="kpi-value is-pink" id="tel-nitro">100%</span>
+            <span class="kpi-sub" id="tel-nitro-state">Listo [Tecla F]</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Tiempo Vuelta</span>
+            <span class="kpi-value" id="tel-laptime">00:00.0</span>
+            <span class="kpi-sub" id="tel-bestlap">Mejor: --:--.-</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Brecha Rival</span>
+            <span class="kpi-value" id="tel-gap">+0.00 s</span>
+            <span class="kpi-sub" id="tel-bet-status">Sin apuesta activa</span>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <div class="sat-status-row">
+            <span class="kpi-label">Mapa Dinámico Costanera</span>
+            <span class="kpi-sub">Río Paraná</span>
+          </div>
+          <svg id="gps-minimap" viewBox="0 0 320 210" aria-label="Mapa vectorial del circuito de Rosario">
+            <!-- River Paraná silhouette -->
+            <path d="M 225 0 L 320 0 L 320 210 L 210 210 C 228 165, 240 120, 232 70 C 225 30, 222 12, 225 0 Z"
+              fill="var(--scene-parana-water)" opacity="0.65"></path>
+            <text x="274" y="108" fill="var(--secondary)" font-family="var(--font-label)" font-size="9" text-anchor="middle" opacity="0.8">RÍO PARANÁ</text>
+
+            <!-- Circuit Track Path (updated dynamically from 3D spline) -->
+            <path id="minimap-track-bg" d="" fill="none" stroke="var(--outline-variant)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path id="minimap-track-line" d="" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 4"></path>
+
+            <!-- Rosario Landmarks -->
+            <g id="minimap-landmarks">
+              <circle cx="52" cy="112" r="4" fill="var(--tertiary)"></circle>
+              <text x="12" y="100" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8">MONUMENTO</text>
+              <circle cx="170" cy="24" r="4" fill="var(--tertiary)"></circle>
+              <text x="170" y="14" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8" text-anchor="middle">PARQUE ESPAÑA</text>
+              <circle cx="212" cy="62" r="4" fill="var(--tertiary)"></circle>
+              <text x="170" y="54" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8">SILOS DAVIS</text>
+            </g>
+
+            <!-- Live Obstacles group -->
+            <g id="minimap-obstacles"></g>
+
+            <!-- Live Car Dots -->
+            <circle id="minimap-car-ingeo" cx="52" cy="112" r="6" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="1.5"></circle>
+            <circle id="minimap-car-ingenea" cx="52" cy="122" r="6" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"></circle>
+          </svg>
+        </div>
+
+        <table class="timing-table" aria-label="Tabla de Posiciones en Vivo">
+          <thead>
+            <tr>
+              <th>Pos</th>
+              <th>Escudería</th>
+              <th>Vel</th>
+              <th>Vta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-car-1" class="is-player">
+              <td id="tbl-pos-1">P1</td>
+              <td id="tbl-name-1">INGENEA</td>
+              <td id="tbl-spd-1">0 km/h</td>
+              <td id="tbl-lap-1">1/2</td>
+            </tr>
+            <tr id="row-car-2">
+              <td id="tbl-pos-2">P2</td>
+              <td id="tbl-name-2">INGEO GLOBAL</td>
+              <td id="tbl-spd-2">0 km/h</td>
+              <td id="tbl-lap-2">1/2</td>
+            </tr>
+          </tbody>
+        </table>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal de Apuesta -->
+  <div class="modal-backdrop" id="bet-modal" role="dialog" aria-modal="true" aria-labelledby="bet-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="kicker">Paddock Rosario · Pronóstico Oficial</span>
+          <h2 class="modal-title" id="bet-modal-title">Apuesta al Ganador del Gran Premio</h2>
+        </div>
+        <button type="button" class="btn" onclick="closeBetModal()" aria-label="Cerrar modal de apuesta">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">¿Qué monoplaza cruzará primero frente al Monumento a la Bandera?</span>
+        <div class="team-cards-grid">
+          <button type="button" class="team-card is-selected-ingenea" id="bet-pick-ingenea" onclick="selectBetTeam('ingenea')">
+            <div class="team-card-top">
+              <span class="team-name">INGENEA</span>
+              <span class="hud-badge is-cyan">Cuota 1.85x</span>
+            </div>
+            <p class="team-meta">Alta eficiencia aerodinámica en las curvas de Parque de España.</p>
+          </button>
+          <button type="button" class="team-card" id="bet-pick-ingeo" onclick="selectBetTeam('ingeo')">
+            <div class="team-card-top">
+              <span class="team-name">INGEO GLOBAL</span>
+              <span class="hud-badge is-pink">Cuota 1.95x</span>
+            </div>
+            <p class="team-meta">Máxima velocidad punta en la recta costanera del Paraná.</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="bet-slider">Monto de Apuesta (Saldo disponible: <span id="modal-balance">1000</span> GP)</label>
+        <div class="slider-pair">
+          <input type="range" id="bet-slider" min="0" max="1000" step="50" value="250" oninput="syncBetFromSlider(this.value)">
+          <input type="number" class="form-input" id="bet-number" min="0" max="1000" step="50" value="250" oninput="syncBetFromNumber(this.value)">
+        </div>
+        <div class="stake-presets">
+          <button type="button" class="btn" onclick="setBetPreset(0)">Sin Apuesta</button>
+          <button type="button" class="btn" onclick="setBetPreset(100)">100 GP</button>
+          <button type="button" class="btn" onclick="setBetPreset(250)">250 GP</button>
+          <button type="button" class="btn" onclick="setBetPreset(500)">500 GP</button>
+          <button type="button" class="btn" onclick="setBetPreset('all')">Todo (All-In)</button>
+        </div>
+      </div>
+
+      <div class="payout-banner">
+        <span>Escudería apostada: <strong id="bet-summary-team">INGENEA</strong></span>
+        <span>Retorno potencial: <strong class="sat-online" id="bet-summary-payout">463 GP</strong></span>
+      </div>
+
+      <div class="status-msg" id="bet-error-msg"></div>
+
+      <div class="launch-bar">
+        <button type="button" class="btn" onclick="closeBetModal()">Volver al Showroom</button>
+        <button type="button" class="btn btn-primary" onclick="confirmBetAndStartRace()">
+          <i data-lucide="zap" aria-hidden="true"></i>
+          <span>Confirmar y Largar Carrera</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Victoria y LinkedIn -->
+  <div class="modal-backdrop" id="victory-modal" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+    <div class="modal-dialog is-victory">
+      <div class="modal-header">
+        <div>
+          <span class="kicker" id="victory-kicker">BANDERA A CUADROS · COSTANERA DEL PARANÁ</span>
+          <h2 class="modal-title" id="victory-title">¡Victoria de INGENEA!</h2>
+        </div>
+        <button type="button" class="btn" onclick="closeVictoryModal()" aria-label="Cerrar resultados">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="payout-banner" id="victory-bet-banner">
+        <span id="victory-bet-headline">Resultado de Apuesta: ¡Ganaste +463 GP!</span>
+        <span>Nuevo Saldo: <strong id="victory-new-balance">1213 GP</strong></span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="kpi-tile">
+          <span class="kpi-label">Tiempo Total</span>
+          <span class="kpi-value is-cyan" id="stat-total-time">00:46.21</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Mejor Vuelta</span>
+          <span class="kpi-value" id="stat-best-lap">00:22.84</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Velocidad Punta</span>
+          <span class="kpi-value is-pink" id="stat-top-speed">338 km/h</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Esquives / Impactos</span>
+          <span class="kpi-value" id="stat-obstacles">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="linkedin-card">
+        <div class="panel-header">
+          <h3 class="panel-title">Compartir Logro en LinkedIn</h3>
+          <span class="kicker">PUBLICACIÓN LISTA PARA COPIAR</span>
+        </div>
+        <label class="field-label" for="linkedin-post-text">Texto de tu publicación profesional</label>
+        <textarea class="linkedin-textarea" id="linkedin-post-text"></textarea>
+        <div class="launch-bar">
+          <span class="status-msg" id="copy-status-msg">Copiá este resumen y pegalo en linkedin.com para compartir tu carrera.</span>
+          <div class="hud-cluster">
+            <button type="button" class="btn" onclick="exportTelemetryCSV()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Telemetría CSV</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="copyLinkedInPost()">
+              <i data-lucide="share-2" aria-hidden="true"></i>
+              <span>Copiar para LinkedIn</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="launch-bar">
+        <button type="button" class="btn" onclick="returnToShowroom()">Volver al Showroom 3D</button>
+        <button type="button" class="btn btn-primary" onclick="rematchRace()">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Revancha Inmediata</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE & PERSISTENCE
+    // =========================================================================
+    const appState = {
+      phase: 'SHOWROOM', // SHOWROOM | COUNTDOWN | RACING | FINISHED
+      selectedCar: 'ingenea',
+      betTeam: 'ingenea',
+      betAmount: 250,
+      credits: 1000,
+      trackMode: 'clean', // clean | obstacles
+      controlMode: 'manual', // manual | ai
+      totalLaps: 2,
+      audioEnabled: false,
+      showroomAngle: 'overview',
+      showroomAutoSpin: true,
+      raceCamMode: 0, // 0: chase, 1: onboard T-cam, 2: heli satellite
+      history: {
+        races: 0,
+        ingeneaWins: 0,
+        ingeoWins: 0,
+        bestLapMs: null
+      }
+    };
+
+    const TEAM_CONFIG = {
+      ingenea: {
+        id: 'ingenea',
+        name: 'INGENEA',
+        number: '#07',
+        odds: 1.85,
+        baseSpeed: 332,
+        accel: 86,
+        handling: 1.08
+      },
+      ingeo: {
+        id: 'ingeo',
+        name: 'INGEO GLOBAL',
+        number: '#14',
+        odds: 1.95,
+        baseSpeed: 337,
+        accel: 84,
+        handling: 1.03
+      }
+    };
+
+    // Helper to resolve CSS root design tokens for Three.js materials
+    function getToken(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    // =========================================================================
+    // 2. ROSARIO COSTANERA CIRCUIT GEOMETRY & GPS MAPPING
+    // =========================================================================
+    // Closed spline representing Av. Belgrano (Monumento), Parque Urquiza,
+    // Costanera del Parana (East riverside), Silos Davis & Parque de Espana.
+    const TRACK_CONTROL_POINTS = [
+      [-115, 0,  110], // Start/Finish straight near Monumento
+      [-118, 0,   20], // Monumento a la Bandera plaza
+      [-115, 0,  -85], // Costanera Central south-to-north entry
+      [ -92, 0, -172], // Turn 1 (Parque de Espana approach)
+      [ -18, 0, -212], // Parque de Espana amphitheater sweep
+      [  65, 0, -198], // Silos Davis corner
+      [ 104, 0, -128], // Riverside straight north
+      [  96, 0,  -35], // Costanera chicane entry
+      [ 112, 0,   55], // Parana shoreline straight
+      [  92, 0,  148], // Puerto Rosario curve
+      [  24, 0,  208], // South riverside hairpin
+      [ -62, 0,  196]  // Return onto Av. Belgrano
+    ];
+
+    // Real WGS84 Rosario GPS anchor points matched to spline parameter s in [0..1)
+    const ROSARIO_GPS_ANCHORS = [
+      { s: 0.00, lat: -32.94820, lon: -60.63010, sector: 'Sector 1 · Av. Belgrano (Grilla)' },
+      { s: 0.10, lat: -32.94770, lon: -60.63050, sector: 'Sector 1 · Monumento a la Bandera' },
+      { s: 0.25, lat: -32.94030, lon: -60.63470, sector: 'Sector 2 · Parque de España' },
+      { s: 0.42, lat: -32.93320, lon: -60.64350, sector: 'Sector 2 · Silos Davis (MACRO)' },
+      { s: 0.62, lat: -32.93890, lon: -60.62720, sector: 'Sector 3 · Costanera del Paraná' },
+      { s: 0.82, lat: -32.94650, lon: -60.62650, sector: 'Sector 3 · Puerto y Barrancas' },
+      { s: 1.00, lat: -32.94820, lon: -60.63010, sector: 'Sector 1 · Av. Belgrano (Grilla)' }
+    ];
+
+    function getRosarioGPS(sNorm) {
+      const s = ((sNorm % 1) + 1) % 1;
+      for (let i = 0; i < ROSARIO_GPS_ANCHORS.length - 1; i++) {
+        const a = ROSARIO_GPS_ANCHORS[i];
+        const b = ROSARIO_GPS_ANCHORS[i + 1];
+        if (s >= a.s && s <= b.s) {
+          const t = (s - a.s) / Math.max(0.0001, b.s - a.s);
+          return {
+            lat: a.lat + (b.lat - a.lat) * t,
+            lon: a.lon + (b.lon - a.lon) * t,
+            sector: a.sector
+          };
+        }
+      }
+      return ROSARIO_GPS_ANCHORS[0];
+    }
+
+    // =========================================================================
+    // 3. THREE.JS SCENE, PROCEDURAL F1 CARS & ROSARIO LANDMARKS
+    // =========================================================================
+    let renderer, scene, camera, fallbackCtx2d = null;
+    let trackCurve, trackLengthMeters = 2400;
+    let showroomStageGroup, raceWorldGroup;
+    let showroomCarMesh = null;
+    let flagMesh = null;
+    let waterPlane = null;
+    let obstaclesGroup = null;
+    let activeObstacles = [];
+    let raceCars = {
+      ingenea: {
+        id: 'ingenea',
+        mesh: null,
+        posX: -115, posZ: 110,
+        s: 0.0, lane: -3.2, speed: 0, lap: 1, lapStartMs: 0, bestLapMs: null,
+        finished: false, finishTimeMs: 0, topSpeed: 0, nitro: 100, nitroActive: false,
+        aiBoost: 1.0, aiTargetLane: -3.2, obstaclesHit: 0, obstaclesDodged: 0
+      },
+      ingeo: {
+        id: 'ingeo',
+        mesh: null,
+        posX: -115, posZ: 110,
+        s: 0.994, lane: 3.2, speed: 0, lap: 1, lapStartMs: 0, bestLapMs: null,
+        finished: false, finishTimeMs: 0, topSpeed: 0, nitro: 100, nitroActive: false,
+        aiBoost: 1.0, aiTargetLane: 3.2, obstaclesHit: 0, obstaclesDodged: 0
+      }
+    };
+    let minimapTransform = { minX: -150, maxX: 150, minZ: -230, maxZ: 230 };
+
+    function hasWebGLSupport() {
+      try {
+        const testCanvas = document.createElement('canvas');
+        return !!(window.WebGLRenderingContext && (testCanvas.getContext('webgl2') || testCanvas.getContext('webgl')));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function initTrackMathFallback() {
+      // Closed piecewise Catmull-Rom-like fallback if THREE is not loaded
+      const pts = TRACK_CONTROL_POINTS.map(function (p) { return { x: p[0], y: p[1], z: p[2] }; });
+      const n = pts.length;
+      function samplePoint(sNorm) {
+        const s = ((sNorm % 1) + 1) % 1;
+        const f = s * n;
+        const idx = Math.floor(f) % n;
+        const t = f - Math.floor(f);
+        const p0 = pts[(idx - 1 + n) % n];
+        const p1 = pts[idx];
+        const p2 = pts[(idx + 1) % n];
+        const p3 = pts[(idx + 2) % n];
+        const t2 = t * t, t3 = t2 * t;
+        function cr(a, b, c, d) {
+          return 0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+        }
+        return {
+          x: cr(p0.x, p1.x, p2.x, p3.x),
+          y: 0,
+          z: cr(p0.z, p1.z, p2.z, p3.z),
+          clone: function () { return { x: this.x, y: this.y, z: this.z, addScaledVector: function (v, k) { return { x: this.x + v.x * k, y: this.y + v.y * k, z: this.z + v.z * k }; } }; },
+          addScaledVector: function (v, k) { return { x: this.x + v.x * k, y: this.y + v.y * k, z: this.z + v.z * k }; }
+        };
+      }
+      trackCurve = {
+        getPointAt: samplePoint,
+        getTangentAt: function (sNorm) {
+          const a = samplePoint(sNorm);
+          const b = samplePoint(sNorm + 0.002);
+          const dx = b.x - a.x, dz = b.z - a.z;
+          const len = Math.hypot(dx, dz) || 1;
+          return { x: dx / len, y: 0, z: dz / len, normalize: function () { return this; } };
+        }
+      };
+    }
+
+    function initMinimapGeometry() {
+      if (!trackCurve) return;
+      const samples = 240;
+      const pts = [];
+      let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      for (let i = 0; i < samples; i++) {
+        const pt = trackCurve.getPointAt(i / samples);
+        pts.push(pt);
+        if (pt.x < minX) minX = pt.x;
+        if (pt.x > maxX) maxX = pt.x;
+        if (pt.z < minZ) minZ = pt.z;
+        if (pt.z > maxZ) maxZ = pt.z;
+      }
+      minimapTransform = { minX: minX - 24, maxX: maxX + 55, minZ: minZ - 26, maxZ: maxZ + 26 };
+
+      const pathStr = pts.map(function (p, idx) {
+        const mp = worldToMinimap(p.x, p.z);
+        return (idx === 0 ? 'M ' : 'L ') + mp.x.toFixed(1) + ' ' + mp.y.toFixed(1);
+      }).join(' ') + ' Z';
+      const bgEl = document.getElementById('minimap-track-bg');
+      const lineEl = document.getElementById('minimap-track-line');
+      if (bgEl) bgEl.setAttribute('d', pathStr);
+      if (lineEl) lineEl.setAttribute('d', pathStr);
+    }
+
+    // Procedural CanvasTexture generator for sharp brand printing & target logo
+    function makeLiveryTexture(brand, variant) {
+      const canvas = document.createElement('canvas');
+      canvas.width = variant === 'square' ? 256 : 512;
+      canvas.height = variant === 'square' ? 256 : 128;
+      const ctx = canvas.getContext('2d');
+
+      const navy = getToken('--brand-ingenea-navy', '#0a2240');
+      const cyan = getToken('--brand-ingenea-cyan', '#00d4e5');
+      const white = getToken('--brand-ingenea-white', '#ffffff');
+      const red = getToken('--brand-ingeo-red', '#e11d2a');
+      const black = getToken('--brand-ingeo-black', '#111317');
+
+      if (brand === 'ingenea') {
+        ctx.fillStyle = navy;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Engineering diagonal stripes
+        ctx.fillStyle = cyan;
+        ctx.fillRect(0, canvas.height - 18, canvas.width, 18);
+        ctx.fillStyle = white;
+        ctx.fillRect(0, 0, canvas.width, 10);
+
+        if (variant === 'square') {
+          ctx.strokeStyle = cyan;
+          ctx.lineWidth = 8;
+          ctx.strokeRect(18, 18, 220, 220);
+          ctx.fillStyle = white;
+          ctx.font = 'bold 42px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('INGENEA', 128, 118);
+          ctx.fillStyle = cyan;
+          ctx.font = 'bold 28px monospace';
+          ctx.fillText('#07', 128, 166);
+        } else {
+          ctx.fillStyle = white;
+          ctx.font = '900 62px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('INGENEA', canvas.width / 2, canvas.height / 2);
+        }
+      } else {
+        ctx.fillStyle = variant === 'square' ? black : red;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = white;
+        ctx.fillRect(0, 0, canvas.width, 10);
+        ctx.fillStyle = black;
+        ctx.fillRect(0, canvas.height - 16, canvas.width, 16);
+
+        if (variant === 'square') {
+          // Draw INGEO GLOBAL Bullseye / Diana Isotipo
+          const cx = 128, cy = 112;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 74, 0, Math.PI * 2);
+          ctx.fillStyle = red;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, 52, 0, Math.PI * 2);
+          ctx.fillStyle = white;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, 30, 0, Math.PI * 2);
+          ctx.fillStyle = red;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+          ctx.fillStyle = black;
+          ctx.fill();
+
+          ctx.fillStyle = white;
+          ctx.font = 'bold 22px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('INGEO GLOBAL', 128, 218);
+        } else {
+          // Small bullseye left + INGEO GLOBAL text
+          const cy = canvas.height / 2;
+          ctx.beginPath();
+          ctx.arc(58, cy, 34, 0, Math.PI * 2);
+          ctx.fillStyle = white;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(58, cy, 22, 0, Math.PI * 2);
+          ctx.fillStyle = red;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(58, cy, 10, 0, Math.PI * 2);
+          ctx.fillStyle = black;
+          ctx.fill();
+
+          ctx.fillStyle = white;
+          ctx.font = '900 44px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('INGEO GLOBAL', 298, cy);
+        }
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    // Build detailed 3D F1 Monoplaza pointing along +Z
+    function buildF1Car(brand) {
+      const group = new THREE.Group();
+      const isIngenea = brand === 'ingenea';
+
+      const primaryColor = isIngenea
+        ? getToken('--brand-ingenea-navy', '#0a2240')
+        : getToken('--brand-ingeo-red', '#e11d2a');
+      const accentColor = isIngenea
+        ? getToken('--brand-ingenea-cyan', '#00d4e5')
+        : getToken('--brand-ingeo-black', '#111317');
+      const whiteColor = getToken('--brand-ingenea-white', '#ffffff');
+      const carbonColor = getToken('--brand-ingeo-black', '#111317');
+
+      const bodyMat = new THREE.MeshStandardMaterial({ color: primaryColor, metalness: 0.45, roughness: 0.28 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: accentColor, metalness: 0.4, roughness: 0.32 });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: whiteColor, metalness: 0.25, roughness: 0.35 });
+      const carbonMat = new THREE.MeshStandardMaterial({ color: carbonColor, metalness: 0.3, roughness: 0.7 });
+
+      const wingTex = makeLiveryTexture(brand, 'wide');
+      const noseTex = makeLiveryTexture(brand, 'square');
+      const wingBrandMat = new THREE.MeshStandardMaterial({ map: wingTex, metalness: 0.2, roughness: 0.4 });
+      const noseBrandMat = new THREE.MeshStandardMaterial({ map: noseTex, metalness: 0.2, roughness: 0.4 });
+
+      // Floor / Splitter
+      const floor = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.08, 4.9), carbonMat);
+      floor.position.set(0, 0.24, -0.1);
+      group.add(floor);
+
+      // Main Monocoque Chassis
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.56, 3.2), bodyMat);
+      chassis.position.set(0, 0.56, -0.2);
+      group.add(chassis);
+
+      // Tapered Nose Cone (+Z)
+      const nose = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.32, 1.85), bodyMat);
+      nose.position.set(0, 0.44, 1.95);
+      nose.rotation.x = 0.09;
+      group.add(nose);
+
+      // Nose Brand Decal Plate (Top of nose: isotipo / brand)
+      const noseDecal = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 1.05), noseBrandMat);
+      noseDecal.position.set(0, 0.62, 1.92);
+      noseDecal.rotation.x = -Math.PI / 2 + 0.09;
+      group.add(noseDecal);
+
+      // Sidepods Left & Right with Brand Print
+      [-0.78, 0.78].forEach(function (sx) {
+        const pod = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.44, 2.15), accentMat);
+        pod.position.set(sx, 0.48, -0.35);
+        group.add(pod);
+
+        const podPanel = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.38), wingBrandMat);
+        podPanel.position.set(sx + (sx > 0 ? 0.32 : -0.32), 0.5, -0.35);
+        podPanel.rotation.y = sx > 0 ? Math.PI / 2 : -Math.PI / 2;
+        group.add(podPanel);
+      });
+
+      // Engine Cover & Shark Fin
+      const airbox = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.48, 1.45), bodyMat);
+      airbox.position.set(0, 0.96, -0.95);
+      group.add(airbox);
+
+      const sharkFin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.52, 1.35), noseBrandMat);
+      sharkFin.position.set(0, 1.15, -1.25);
+      group.add(sharkFin);
+
+      // Cockpit, Halo & Helmet
+      const cockpit = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.22, 0.95), carbonMat);
+      cockpit.position.set(0, 0.78, 0.25);
+      group.add(cockpit);
+
+      const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 16), whiteMat);
+      helmet.position.set(0, 0.92, 0.15);
+      group.add(helmet);
+
+      const haloRing = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.035, 8, 18, Math.PI * 1.15), accentMat);
+      haloRing.position.set(0, 0.98, 0.28);
+      haloRing.rotation.x = Math.PI / 2;
+      haloRing.rotation.z = -Math.PI * 0.08;
+      group.add(haloRing);
+
+      // Front Wing (+Z)
+      const frontWingMain = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.08, 0.65), whiteMat);
+      frontWingMain.position.set(0, 0.22, 2.85);
+      group.add(frontWingMain);
+
+      const frontWingDecal = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.52), wingBrandMat);
+      frontWingDecal.position.set(0, 0.27, 2.85);
+      frontWingDecal.rotation.x = -Math.PI / 2;
+      group.add(frontWingDecal);
+
+      [-1.22, 1.22].forEach(function (ex) {
+        const endplate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.75), accentMat);
+        endplate.position.set(ex, 0.34, 2.85);
+        group.add(endplate);
+      });
+
+      // Rear Wing (-Z) with prominent brand name visible from chase cam!
+      const rearWingPylon = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.62, 0.45), carbonMat);
+      rearWingPylon.position.set(0, 0.86, -2.25);
+      group.add(rearWingPylon);
+
+      const rearWingPlane = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.12, 0.56), wingBrandMat);
+      rearWingPlane.position.set(0, 1.22, -2.3);
+      rearWingPlane.rotation.x = 0.18;
+      group.add(rearWingPlane);
+
+      // Vertical back-facing billboard on Rear Wing so chase cam reads brand crystal clear
+      const rearWingBackBanner = new THREE.Mesh(new THREE.PlaneGeometry(1.88, 0.38), wingBrandMat);
+      rearWingBackBanner.position.set(0, 1.24, -2.59);
+      rearWingBackBanner.rotation.y = Math.PI;
+      group.add(rearWingBackBanner);
+
+      [-0.98, 0.98].forEach(function (rx) {
+        const rEnd = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.65, 0.68), accentMat);
+        rEnd.position.set(rx, 1.06, -2.32);
+        group.add(rEnd);
+      });
+
+      // ERS Rear Rain Light & Nitro Exhaust Flame
+      const ersLight = new THREE.Mesh(
+        new THREE.BoxGeometry(0.16, 0.12, 0.08),
+        new THREE.MeshBasicMaterial({ color: isIngenea ? accentColor : primaryColor })
+      );
+      ersLight.position.set(0, 0.42, -2.52);
+      group.add(ersLight);
+
+      const flameMat = new THREE.MeshBasicMaterial({
+        color: getToken('--tertiary', '#ffe04a'),
+        transparent: true,
+        opacity: 0.0
+      });
+      const nitroFlame = new THREE.Mesh(new THREE.ConeGeometry(0.22, 1.35, 12), flameMat);
+      nitroFlame.rotation.x = -Math.PI / 2;
+      nitroFlame.position.set(0, 0.48, -3.1);
+      group.add(nitroFlame);
+
+      // 4 Wheels + Rim accents
+      const wheels = [];
+      const wheelCoords = [
+        [-1.08, 0.42,  1.68],
+        [ 1.08, 0.42,  1.68],
+        [-1.12, 0.44, -1.62],
+        [ 1.12, 0.44, -1.62]
+      ];
+      const tireGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.38, 22);
+      const rimGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.4, 14);
+      const tireMat = new THREE.MeshStandardMaterial({ color: carbonColor, roughness: 0.85, metalness: 0.1 });
+
+      wheelCoords.forEach(function (pos) {
+        const wGroup = new THREE.Group();
+        const tire = new THREE.Mesh(tireGeo, tireMat);
+        tire.rotation.z = Math.PI / 2;
+        const rim = new THREE.Mesh(rimGeo, accentMat);
+        rim.rotation.z = Math.PI / 2;
+        wGroup.add(tire, rim);
+        wGroup.position.set(pos[0], pos[1], pos[2]);
+        group.add(wGroup);
+        wheels.push(wGroup);
+      });
+
+      group.userData.wheels = wheels;
+      group.userData.nitroFlame = nitroFlame;
+      return group;
+    }
+
+    function buildTrackAndRosario() {
+      const vecPoints = TRACK_CONTROL_POINTS.map(function (p) {
+        return new THREE.Vector3(p[0], p[1], p[2]);
+      });
+      trackCurve = new THREE.CatmullRomCurve3(vecPoints, true, 'catmullrom', 0.45);
+      trackLengthMeters = 2400;
+
+      // Compute minimap bounds from sampled curve
+      const samples = 240;
+      const pts = [];
+      let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      for (let i = 0; i < samples; i++) {
+        const pt = trackCurve.getPointAt(i / samples);
+        pts.push(pt);
+        if (pt.x < minX) minX = pt.x;
+        if (pt.x > maxX) maxX = pt.x;
+        if (pt.z < minZ) minZ = pt.z;
+        if (pt.z > maxZ) maxZ = pt.z;
+      }
+      minimapTransform = { minX: minX - 24, maxX: maxX + 55, minZ: minZ - 26, maxZ: maxZ + 26 };
+
+      // Populate SVG minimap track path
+      const pathStr = pts.map(function (p, idx) {
+        const mp = worldToMinimap(p.x, p.z);
+        return (idx === 0 ? 'M ' : 'L ') + mp.x.toFixed(1) + ' ' + mp.y.toFixed(1);
+      }).join(' ') + ' Z';
+      const bgEl = document.getElementById('minimap-track-bg');
+      const lineEl = document.getElementById('minimap-track-line');
+      if (bgEl) bgEl.setAttribute('d', pathStr);
+      if (lineEl) lineEl.setAttribute('d', pathStr);
+
+      // Build 3D Road Ribbon + Curbs
+      const roadHalfWidth = 10.5;
+      const curbWidth = 1.4;
+      const up = new THREE.Vector3(0, 1, 0);
+
+      const roadPositions = [];
+      const roadUvs = [];
+      const roadIndices = [];
+
+      const leftCurbPos = [], leftCurbColors = [], leftCurbIdx = [];
+      const rightCurbPos = [], rightCurbColors = [], rightCurbIdx = [];
+
+      const cPink = new THREE.Color(getToken('--primary', '#ff2d78'));
+      const cCyan = new THREE.Color(getToken('--secondary', '#00ffcc'));
+      const cWhite = new THREE.Color(getToken('--scene-curb-light', '#e8e0f0'));
+
+      for (let i = 0; i <= samples; i++) {
+        const s = (i % samples) / samples;
+        const p = trackCurve.getPointAt(s);
+        const tangent = trackCurve.getTangentAt(s).normalize();
+        const right = new THREE.Vector3().crossVectors(tangent, up).normalize();
+
+        const pL = p.clone().addScaledVector(right, -roadHalfWidth);
+        const pR = p.clone().addScaledVector(right,  roadHalfWidth);
+        roadPositions.push(pL.x, 0.02, pL.z, pR.x, 0.02, pR.z);
+        roadUvs.push(0, i * 0.5, 1, i * 0.5);
+
+        const cLOut = p.clone().addScaledVector(right, -(roadHalfWidth + curbWidth));
+        const cROut = p.clone().addScaledVector(right,  (roadHalfWidth + curbWidth));
+        leftCurbPos.push(cLOut.x, 0.04, cLOut.z, pL.x, 0.04, pL.z);
+        rightCurbPos.push(pR.x, 0.04, pR.z, cROut.x, 0.04, cROut.z);
+
+        const colL = (i % 2 === 0) ? cCyan : cWhite;
+        const colR = (i % 2 === 0) ? cPink : cWhite;
+        leftCurbColors.push(colL.r, colL.g, colL.b, colL.r, colL.g, colL.b);
+        rightCurbColors.push(colR.r, colR.g, colR.b, colR.r, colR.g, colR.b);
+
+        if (i < samples) {
+          const base = i * 2;
+          // Counter-clockwise when viewed from +Y
+          roadIndices.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
+          leftCurbIdx.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
+          rightCurbIdx.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
+        }
+      }
+
+      // Asphalt texture with dashed center line and edge lines
+      const roadTexCanvas = document.createElement('canvas');
+      roadTexCanvas.width = 256;
+      roadTexCanvas.height = 256;
+      const rctx = roadTexCanvas.getContext('2d');
+      rctx.fillStyle = getToken('--scene-asphalt', '#1b1d26');
+      rctx.fillRect(0, 0, 256, 256);
+      rctx.fillStyle = getToken('--on-surface', '#e8e0f0');
+      rctx.fillRect(8, 0, 6, 256);
+      rctx.fillRect(242, 0, 6, 256);
+      rctx.fillRect(125, 20, 6, 100);
+      rctx.fillRect(125, 148, 6, 100);
+      const roadTex = new THREE.CanvasTexture(roadTexCanvas);
+      roadTex.wrapS = THREE.RepeatWrapping;
+      roadTex.wrapT = THREE.RepeatWrapping;
+
+      const roadGeo = new THREE.BufferGeometry();
+      roadGeo.setAttribute('position', new THREE.Float32BufferAttribute(roadPositions, 3));
+      roadGeo.setAttribute('uv', new THREE.Float32BufferAttribute(roadUvs, 2));
+      roadGeo.setIndex(roadIndices);
+      roadGeo.computeVertexNormals();
+      const roadMesh = new THREE.Mesh(
+        roadGeo,
+        new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.85, metalness: 0.1, side: THREE.DoubleSide })
+      );
+      raceWorldGroup.add(roadMesh);
+
+      const lCurbGeo = new THREE.BufferGeometry();
+      lCurbGeo.setAttribute('position', new THREE.Float32BufferAttribute(leftCurbPos, 3));
+      lCurbGeo.setAttribute('color', new THREE.Float32BufferAttribute(leftCurbColors, 3));
+      lCurbGeo.setIndex(leftCurbIdx);
+      lCurbGeo.computeVertexNormals();
+      raceWorldGroup.add(new THREE.Mesh(lCurbGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+
+      const rCurbGeo = new THREE.BufferGeometry();
+      rCurbGeo.setAttribute('position', new THREE.Float32BufferAttribute(rightCurbPos, 3));
+      rCurbGeo.setAttribute('color', new THREE.Float32BufferAttribute(rightCurbColors, 3));
+      rCurbGeo.setIndex(rightCurbIdx);
+      rCurbGeo.computeVertexNormals();
+      raceWorldGroup.add(new THREE.Mesh(rCurbGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+
+      // Ground terrain (Costanera parklands) + Río Paraná water plane
+      const groundMat = new THREE.MeshStandardMaterial({
+        color: getToken('--surface-container-low', '#111118'),
+        roughness: 0.95
+      });
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), groundMat);
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -0.1;
+      raceWorldGroup.add(ground);
+
+      waterPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(750, 1400, 24, 24),
+        new THREE.MeshStandardMaterial({
+          color: getToken('--scene-parana-water', '#0d2b3e'),
+          metalness: 0.65,
+          roughness: 0.25
+        })
+      );
+      waterPlane.rotation.x = -Math.PI / 2;
+      waterPlane.position.set(500, -0.02, 0);
+      raceWorldGroup.add(waterPlane);
+
+      // Start/Finish Gantry across s = 0
+      const p0 = trackCurve.getPointAt(0);
+      const t0 = trackCurve.getTangentAt(0).normalize();
+      const gantry = new THREE.Group();
+      const gantryMat = new THREE.MeshStandardMaterial({ color: getToken('--surface-container-high', '#1e1e30'), metalness: 0.6 });
+      const pLeft = new THREE.Mesh(new THREE.BoxGeometry(1.4, 9.5, 1.4), gantryMat);
+      pLeft.position.set(-12, 4.75, 0);
+      const pRight = new THREE.Mesh(new THREE.BoxGeometry(1.4, 9.5, 1.4), gantryMat);
+      pRight.position.set(12, 4.75, 0);
+      const bannerCanvas = document.createElement('canvas');
+      bannerCanvas.width = 512;
+      bannerCanvas.height = 96;
+      const bctx = bannerCanvas.getContext('2d');
+      bctx.fillStyle = getToken('--background', '#0a0a12');
+      bctx.fillRect(0, 0, 512, 96);
+      bctx.strokeStyle = getToken('--secondary', '#00ffcc');
+      bctx.lineWidth = 4;
+      bctx.strokeRect(4, 4, 504, 88);
+      bctx.fillStyle = getToken('--on-surface', '#e8e0f0');
+      bctx.font = 'bold 28px sans-serif';
+      bctx.textAlign = 'center';
+      bctx.textBaseline = 'middle';
+      bctx.fillText('GP ROSARIO · COSTANERA DEL PARANÁ', 256, 48);
+      const bannerTex = new THREE.CanvasTexture(bannerCanvas);
+      const banner = new THREE.Mesh(
+        new THREE.BoxGeometry(24, 3.2, 1.2),
+        new THREE.MeshBasicMaterial({ map: bannerTex })
+      );
+      banner.position.set(0, 8.2, 0);
+      gantry.add(pLeft, pRight, banner);
+      gantry.position.copy(p0);
+      gantry.lookAt(p0.clone().add(t0));
+      raceWorldGroup.add(gantry);
+
+      // Build Rosario Landmarks
+      buildRosarioLandmarks();
+    }
+
+    function buildRosarioLandmarks() {
+      const travertineMat = new THREE.MeshStandardMaterial({
+        color: getToken('--scene-monumento', '#d6cfc2'),
+        roughness: 0.72
+      });
+
+      // 1. MONUMENTO HISTÓRICO NACIONAL A LA BANDERA (at x = -156, z = 14)
+      const monumento = new THREE.Group();
+      const basePlaza = new THREE.Mesh(new THREE.BoxGeometry(36, 2.2, 62), travertineMat);
+      basePlaza.position.set(0, 1.1, 0);
+      monumento.add(basePlaza);
+
+      // Towering 70m-scale Central Tower
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(10, 52, 12), travertineMat);
+      tower.position.set(0, 26, 8);
+      monumento.add(tower);
+
+      // Symbolic Prow pointing east toward Río Paraná (+X)
+      const prow = new THREE.Mesh(new THREE.ConeGeometry(8, 22, 4), travertineMat);
+      prow.rotation.z = -Math.PI / 2;
+      prow.rotation.x = Math.PI / 4;
+      prow.position.set(11, 7, 8);
+      monumento.add(prow);
+
+      // Propileo Triunfal Colonnade (west side)
+      for (let i = -3; i <= 3; i++) {
+        const col = new THREE.Mesh(new THREE.BoxGeometry(1.6, 14, 1.6), travertineMat);
+        col.position.set(-14, 8, i * 4.5 - 10);
+        monumento.add(col);
+      }
+      const propileoRoof = new THREE.Mesh(new THREE.BoxGeometry(6, 2, 32), travertineMat);
+      propileoRoof.position.set(-14, 15.5, -10);
+      monumento.add(propileoRoof);
+
+      // Argentine Flag on Flagpole
+      const pole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.25, 0.35, 18, 8),
+        new THREE.MeshStandardMaterial({ color: getToken('--on-surface', '#e8e0f0'), metalness: 0.8 })
+      );
+      pole.position.set(16, 11, -18);
+      monumento.add(pole);
+
+      const flagCanvas = document.createElement('canvas');
+      flagCanvas.width = 128;
+      flagCanvas.height = 84;
+      const fctx = flagCanvas.getContext('2d');
+      fctx.fillStyle = getToken('--scene-flag-blue', '#4aa3df');
+      fctx.fillRect(0, 0, 128, 28);
+      fctx.fillStyle = getToken('--brand-ingenea-white', '#ffffff');
+      fctx.fillRect(0, 28, 128, 28);
+      fctx.fillStyle = getToken('--scene-flag-blue', '#4aa3df');
+      fctx.fillRect(0, 56, 128, 28);
+      fctx.fillStyle = getToken('--scene-gold', '#f5c242');
+      fctx.beginPath();
+      fctx.arc(64, 42, 8, 0, Math.PI * 2);
+      fctx.fill();
+      flagMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(10, 6.5, 8, 4),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(flagCanvas), side: THREE.DoubleSide })
+      );
+      flagMesh.position.set(21, 16.5, -18);
+      monumento.add(flagMesh);
+
+      monumento.position.set(-162, 0, 14);
+      raceWorldGroup.add(monumento);
+
+      // 2. PARQUE DE ESPAÑA (Stepped brick amphitheater & cultural complex at x = -10, z = -246)
+      const parque = new THREE.Group();
+      const brickMat = new THREE.MeshStandardMaterial({
+        color: getToken('--scene-parque-brick', '#9c4a38'),
+        roughness: 0.85
+      });
+      for (let step = 0; step < 5; step++) {
+        const tier = new THREE.Mesh(new THREE.BoxGeometry(56 - step * 4, 2.2, 16 - step * 2), brickMat);
+        tier.position.set(0, 1.1 + step * 2.1, -step * 3.5);
+        parque.add(tier);
+      }
+      const gallery = new THREE.Mesh(new THREE.BoxGeometry(62, 7, 10), brickMat);
+      gallery.position.set(0, 13.5, -18);
+      parque.add(gallery);
+      parque.position.set(-8, 0, -246);
+      raceWorldGroup.add(parque);
+
+      // 3. SILOS DAVIS / MUSEO MACRO (Colorful cylindrical towers along north Costanera at x = 136, z = -148)
+      const silos = new THREE.Group();
+      const siloColors = [
+        getToken('--secondary', '#00ffcc'),
+        getToken('--primary', '#ff2d78'),
+        getToken('--tertiary', '#ffe04a'),
+        getToken('--on-surface', '#e8e0f0')
+      ];
+      for (let i = 0; i < 6; i++) {
+        const col = siloColors[i % siloColors.length];
+        const cyl = new THREE.Mesh(
+          new THREE.CylinderGeometry(3.8, 3.8, 28 + (i % 2) * 5, 16),
+          new THREE.MeshStandardMaterial({ color: col, roughness: 0.5 })
+        );
+        cyl.position.set((i % 2) * 8.2, 14, Math.floor(i / 2) * 8.2);
+        silos.add(cyl);
+      }
+      silos.position.set(136, 0, -152);
+      raceWorldGroup.add(silos);
+
+      // 4. PUENTE ROSARIO-VICTORIA SILHOUETTE (North River Horizon z = -420)
+      const bridge = new THREE.Group();
+      const bridgeMat = new THREE.MeshStandardMaterial({ color: getToken('--outline', '#5a5068'), metalness: 0.6 });
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(280, 2, 8), bridgeMat);
+      deck.position.set(210, 20, -420);
+      bridge.add(deck);
+      [155, 265].forEach(function (px) {
+        const pylon = new THREE.Mesh(new THREE.BoxGeometry(4, 58, 4), bridgeMat);
+        pylon.position.set(px, 29, -420);
+        bridge.add(pylon);
+      });
+      raceWorldGroup.add(bridge);
+
+      // 5. JACARANDÁ & TIPA TREES + BOULEVARD LIGHTS around the circuit
+      const purpleMat = new THREE.MeshStandardMaterial({ color: getToken('--scene-foliage-purple', '#6b469c'), roughness: 0.85 });
+      const greenMat = new THREE.MeshStandardMaterial({ color: getToken('--scene-foliage-green', '#245946'), roughness: 0.85 });
+      const trunkMat = new THREE.MeshStandardMaterial({ color: getToken('--outline', '#5a5068'), roughness: 0.9 });
+      const lampMat = new THREE.MeshBasicMaterial({ color: getToken('--tertiary', '#ffe04a') });
+
+      for (let i = 0; i < 42; i++) {
+        const s = i / 42;
+        const pt = trackCurve.getPointAt(s);
+        const tan = trackCurve.getTangentAt(s).normalize();
+        const right = new THREE.Vector3().crossVectors(tan, new THREE.Vector3(0, 1, 0)).normalize();
+
+        // Street lamp alternating left/right
+        const side = i % 2 === 0 ? -15.5 : 15.5;
+        const lampPos = pt.clone().addScaledVector(right, side);
+        const poleMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 6.5, 6), trunkMat);
+        poleMesh.position.set(lampPos.x, 3.25, lampPos.z);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 8), lampMat);
+        bulb.position.set(lampPos.x, 6.6, lampPos.z);
+        raceWorldGroup.add(poleMesh, bulb);
+
+        // Trees on outer parkland
+        if (i % 2 === 1) {
+          const treePos = pt.clone().addScaledVector(right, -22);
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.45, 3.2, 6), trunkMat);
+          trunk.position.set(treePos.x, 1.6, treePos.z);
+          const canopy = new THREE.Mesh(
+            new THREE.SphereGeometry(2.6, 10, 10),
+            (i % 3 === 0) ? purpleMat : greenMat
+          );
+          canopy.position.set(treePos.x, 4.4, treePos.z);
+          raceWorldGroup.add(trunk, canopy);
+        }
+      }
+    }
+
+    function initThreeScene() {
+      const canvas = document.getElementById('three-canvas');
+      if (!canvas) return;
+
+      // Always initialize track curve & minimap path first (even without WebGL)
+      if (typeof THREE !== 'undefined') {
+        const vecPoints = TRACK_CONTROL_POINTS.map(function (p) {
+          return new THREE.Vector3(p[0], p[1], p[2]);
+        });
+        trackCurve = new THREE.CatmullRomCurve3(vecPoints, true, 'catmullrom', 0.45);
+      } else {
+        initTrackMathFallback();
+      }
+      initMinimapGeometry();
+      setupCanvasPointerControls(canvas);
+
+      if (typeof THREE === 'undefined' || !hasWebGLSupport()) {
+        fallbackCtx2d = canvas.getContext('2d');
+        resizeViewport();
+        window.addEventListener('resize', resizeViewport);
+        return;
+      }
+
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      } catch (err) {
+        renderer = null;
+        fallbackCtx2d = canvas.getContext('2d');
+        resizeViewport();
+        window.addEventListener('resize', resizeViewport);
+        return;
+      }
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(getToken('--scene-sky-top', '#090d1a'));
+      scene.fog = new THREE.FogExp2(getToken('--scene-sky-horizon', '#1b2238'), 0.0021);
+
+      camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.2, 1200);
+
+      // Lighting
+      const hemiLight = new THREE.HemisphereLight(
+        getToken('--secondary', '#00ffcc'),
+        getToken('--surface-container-low', '#111118'),
+        0.95
+      );
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(getToken('--on-surface', '#e8e0f0'), 1.35);
+      dirLight.position.set(60, 110, 45);
+      scene.add(dirLight);
+
+      const rimLight = new THREE.DirectionalLight(getToken('--primary', '#ff2d78'), 0.65);
+      rimLight.position.set(-80, 45, -60);
+      scene.add(rimLight);
+
+      // Showroom Stage Group
+      showroomStageGroup = new THREE.Group();
+      const pedestal = new THREE.Mesh(
+        new THREE.CylinderGeometry(3.4, 3.8, 0.35, 48),
+        new THREE.MeshStandardMaterial({ color: getToken('--surface-container-high', '#1e1e30'), metalness: 0.7, roughness: 0.25 })
+      );
+      pedestal.position.y = -0.18;
+      const neonRing = new THREE.Mesh(
+        new THREE.RingGeometry(3.45, 3.65, 64),
+        new THREE.MeshBasicMaterial({ color: getToken('--secondary', '#00ffcc'), side: THREE.DoubleSide })
+      );
+      neonRing.rotation.x = -Math.PI / 2;
+      neonRing.position.y = 0.01;
+      showroomStageGroup.add(pedestal, neonRing);
+      showroomStageGroup.userData.neonRing = neonRing;
+      scene.add(showroomStageGroup);
+
+      // Race World Group
+      raceWorldGroup = new THREE.Group();
+      raceWorldGroup.visible = false;
+      scene.add(raceWorldGroup);
+
+      buildTrackAndRosario();
+
+      obstaclesGroup = new THREE.Group();
+      raceWorldGroup.add(obstaclesGroup);
+
+      // Attach 3D meshes to Race Cars
+      raceCars.ingenea.mesh = buildF1Car('ingenea');
+      raceCars.ingeo.mesh = buildF1Car('ingeo');
+
+      raceWorldGroup.add(raceCars.ingenea.mesh);
+      raceWorldGroup.add(raceCars.ingeo.mesh);
+
+      refreshShowroomCar();
+      resizeViewport();
+      window.addEventListener('resize', resizeViewport);
+    }
+
+    function resizeViewport() {
+      const card = document.getElementById('viewport-card');
+      const canvas = document.getElementById('three-canvas');
+      if (!card || !canvas) return;
+      const w = card.clientWidth || 640;
+      const h = card.clientHeight || 480;
+      if (renderer && camera) {
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      } else {
+        canvas.width = w;
+        canvas.height = h;
+      }
+    }
+
+    function refreshShowroomCar() {
+      if (!showroomStageGroup) return;
+      if (showroomCarMesh) {
+        showroomStageGroup.remove(showroomCarMesh);
+      }
+      showroomCarMesh = buildF1Car(appState.selectedCar);
+      showroomStageGroup.add(showroomCarMesh);
+
+      const ring = showroomStageGroup.userData.neonRing;
+      if (ring) {
+        ring.material.color.set(
+          appState.selectedCar === 'ingenea'
+            ? getToken('--secondary', '#00ffcc')
+            : getToken('--primary', '#ff2d78')
+        );
+      }
+    }
+
+    // =========================================================================
+    // 4. OBSTACLES GENERATOR & MINIMAP SYNC
+    // =========================================================================
+    function spawnTrackObstacles() {
+      if (obstaclesGroup) {
+        while (obstaclesGroup.children.length > 0) {
+          obstaclesGroup.remove(obstaclesGroup.children[0]);
+        }
+      }
+      activeObstacles = [];
+
+      const mmObsGroup = document.getElementById('minimap-obstacles');
+      if (mmObsGroup) mmObsGroup.innerHTML = '';
+
+      if (appState.trackMode !== 'obstacles') return;
+
+      const has3D = !!(obstaclesGroup && typeof THREE !== 'undefined');
+      const coneMat = has3D ? new THREE.MeshStandardMaterial({ color: getToken('--primary', '#ff2d78'), roughness: 0.4 }) : null;
+      const rockMat = has3D ? new THREE.MeshStandardMaterial({ color: getToken('--outline', '#5a5068'), roughness: 0.9 }) : null;
+      const trafficBodyMat = has3D ? new THREE.MeshStandardMaterial({ color: getToken('--tertiary', '#ffe04a'), metalness: 0.4, roughness: 0.3 }) : null;
+
+      const count = 22;
+      for (let i = 0; i < count; i++) {
+        const s = 0.08 + (i / count) * 0.86;
+        const lane = ((i % 3) - 1) * 4.4 + (Math.sin(i * 2.1) * 1.1);
+        const type = i % 4 === 0 ? 'traffic' : (i % 2 === 0 ? 'cone' : 'rock');
+
+        let mesh = null;
+        if (has3D) {
+          if (type === 'cone') {
+            mesh = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.35, 10), coneMat);
+            mesh.position.y = 0.68;
+          } else if (type === 'rock') {
+            mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95, 0), rockMat);
+            mesh.position.y = 0.72;
+          } else {
+            mesh = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.25, 4.1), trafficBodyMat);
+            mesh.position.y = 0.65;
+          }
+          obstaclesGroup.add(mesh);
+        }
+
+        activeObstacles.push({
+          type: type,
+          s: s,
+          lane: Math.max(-7.2, Math.min(7.2, lane)),
+          speed: type === 'traffic' ? 105 : 0,
+          mesh: mesh,
+          posX: 0,
+          posZ: 0,
+          cooldown: 0,
+          passedByPlayer: false
+        });
+      }
+      positionObstaclesIn3D();
+    }
+
+    function positionObstaclesIn3D() {
+      if (!trackCurve) return;
+      const mmObsGroup = document.getElementById('minimap-obstacles');
+      let mmHtml = '';
+
+      activeObstacles.forEach(function (obs) {
+        const sMod = ((obs.s % 1) + 1) % 1;
+        const p = trackCurve.getPointAt(sMod);
+        const tan = trackCurve.getTangentAt(sMod).normalize();
+        const rx = -tan.z;
+        const rz = tan.x;
+        const px = p.x + rx * obs.lane;
+        const pz = p.z + rz * obs.lane;
+        obs.posX = px;
+        obs.posZ = pz;
+
+        if (obs.mesh && typeof THREE !== 'undefined') {
+          obs.mesh.position.x = px;
+          obs.mesh.position.z = pz;
+          if (obs.type === 'traffic') {
+            obs.mesh.lookAt(new THREE.Vector3(px + tan.x, obs.mesh.position.y, pz + tan.z));
+          }
+        }
+
+        const mp = worldToMinimap(px, pz);
+        mmHtml += `<circle cx="${mp.x.toFixed(1)}" cy="${mp.y.toFixed(1)}" r="2.3" fill="var(--tertiary)" opacity="0.85"></circle>`;
+      });
+
+      if (mmObsGroup) mmObsGroup.innerHTML = mmHtml;
+    }
+
+    function worldToMinimap(wx, wz) {
+      const w = 320, h = 210, pad = 18;
+      const nx = (wx - minimapTransform.minX) / Math.max(1, minimapTransform.maxX - minimapTransform.minX);
+      const nz = (wz - minimapTransform.minZ) / Math.max(1, minimapTransform.maxZ - minimapTransform.minZ);
+      return {
+        x: pad + nx * (w - pad * 2),
+        y: pad + nz * (h - pad * 2)
+      };
+    }
+
+    // =========================================================================
+    // 5. INPUT CONTROLS (KEYBOARD, MOUSE DRAG, TOUCH)
+    // =========================================================================
+    const keysPressed = {};
+    const touchState = { left: false, right: false, gas: false, brake: false, nitro: false };
+    const pointerDrag = { active: false, startX: 0, deltaX: 0, showroomYaw: 0.65, showroomPitch: 0.25 };
+
+    window.addEventListener('keydown', function (e) {
+      keysPressed[e.code] = true;
+      if (appState.phase === 'RACING') {
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+          e.preventDefault();
+        }
+        if (e.code === 'KeyC') {
+          cycleRaceCamera();
+        }
+      }
+    });
+
+    window.addEventListener('keyup', function (e) {
+      keysPressed[e.code] = false;
+    });
+
+    function setupCanvasPointerControls(canvas) {
+      canvas.addEventListener('pointerdown', function (e) {
+        pointerDrag.active = true;
+        pointerDrag.startX = e.clientX;
+        pointerDrag.deltaX = 0;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', function (e) {
+        if (!pointerDrag.active) return;
+        const dx = e.clientX - pointerDrag.startX;
+        if (appState.phase === 'SHOWROOM') {
+          pointerDrag.showroomYaw += dx * 0.01;
+          pointerDrag.startX = e.clientX;
+          appState.showroomAutoSpin = false;
+          const spinBtn = document.getElementById('btn-autorotate');
+          if (spinBtn) spinBtn.textContent = 'Auto-Giro: OFF';
+        } else if (appState.phase === 'RACING') {
+          pointerDrag.deltaX = Math.max(-1, Math.min(1, dx / 75));
+        }
+      });
+
+      function endDrag(e) {
+        pointerDrag.active = false;
+        pointerDrag.deltaX = 0;
+        if (canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      }
+
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+    }
+
+    function setTouchInput(key, isDown) {
+      touchState[key] = isDown;
+    }
+
+    // =========================================================================
+    // 6. TONE.JS AUDIO ENGINE ("Highway Star" Inspired Rock Synth + F1 Engine)
+    // =========================================================================
+    let audioInitialized = false;
+    let bassSynth, organSynth, kickSynth, snareSynth, engineOsc, engineFilter, engineGain;
+    let rockSequence = null;
+
+    async function toggleAudio() {
+      const btn = document.getElementById('audio-toggle-btn');
+      const label = document.getElementById('audio-btn-label');
+
+      if (!appState.audioEnabled) {
+        try {
+          if (typeof Tone !== 'undefined') {
+            await Tone.start();
+            if (!audioInitialized) {
+              setupToneInstruments();
+              audioInitialized = true;
+            }
+            Tone.Transport.bpm.value = 166;
+            if (rockSequence) rockSequence.start(0);
+            Tone.Transport.start();
+            if (engineGain) engineGain.gain.rampTo(appState.phase === 'RACING' ? 0.08 : 0.01, 0.15);
+          }
+          appState.audioEnabled = true;
+          if (label) label.textContent = 'Audio Rock: ON';
+          if (btn) btn.classList.add('btn-active-cyan');
+        } catch (err) {
+          if (label) label.textContent = 'Audio No Disponible';
+        }
+      } else {
+        appState.audioEnabled = false;
+        if (typeof Tone !== 'undefined' && audioInitialized) {
+          Tone.Transport.stop();
+          if (engineGain) engineGain.gain.rampTo(0, 0.1);
+        }
+        if (label) label.textContent = 'Audio Rock: OFF';
+        if (btn) btn.classList.remove('btn-active-cyan');
+      }
+      savePersistedState();
+    }
+
+    function setupToneInstruments() {
+      // Driving 16th/8th rock bass riff inspired by "Highway Star" (G minor propulsion)
+      bassSynth = new Tone.MonoSynth({
+        oscillator: { type: 'sawtooth' },
+        filter: { Q: 3, type: 'lowpass', rolloff: -24 },
+        envelope: { attack: 0.005, decay: 0.12, sustain: 0.4, release: 0.08 },
+        filterEnvelope: { attack: 0.005, decay: 0.12, sustain: 0.3, baseFrequency: 180, octaves: 2.5 }
+      }).toDestination();
+      bassSynth.volume.value = -10;
+
+      // Hammond B3-style rock organ + solo arpeggio
+      organSynth = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: 'fatsawtooth', count: 3, spread: 18 },
+        envelope: { attack: 0.015, decay: 0.2, sustain: 0.5, release: 0.2 }
+      }).toDestination();
+      organSynth.volume.value = -16;
+
+      kickSynth = new Tone.MembraneSynth().toDestination();
+      kickSynth.volume.value = -8;
+
+      snareSynth = new Tone.NoiseSynth({
+        noise: { type: 'white' },
+        envelope: { attack: 0.002, decay: 0.14, sustain: 0 }
+      }).toDestination();
+      snareSynth.volume.value = -14;
+
+      // Continuous F1 Engine Pitch Oscillator
+      engineFilter = new Tone.Filter(380, 'lowpass').toDestination();
+      engineGain = new Tone.Gain(0).connect(engineFilter);
+      engineOsc = new Tone.Oscillator(95, 'sawtooth').connect(engineGain);
+      engineOsc.start();
+
+      // 32-step rock pattern: driving G2 -> F2 -> E2 -> C2 -> D2 + organ arpeggios
+      const bassNotes = [
+        'G2','G2','G2','G2','G2','G2','G2','G2',
+        'F2','F2','F2','F2','E2','E2','E2','E2',
+        'C2','C2','C2','C2','D2','D2','D2','D2',
+        'G2','G2','Bb2','G2','C3','G2','D3','Bb2'
+      ];
+      const organRiff = [
+        ['G4','Bb4','D5'], null, ['G4','Bb4','D5'], null, 'D5', 'F5', 'G5', 'Bb5',
+        ['F4','A4','C5'], null, null, null, ['E4','G4','B4'], null, null, null,
+        ['C4','E4','G4'], null, 'G4', 'C5', ['D4','F#4','A4'], null, 'A4', 'D5',
+        ['G4','D5'], null, 'Bb4', 'G4', 'F4', 'D4', 'G4', null
+      ];
+
+      let stepIdx = 0;
+      rockSequence = new Tone.Loop(function (time) {
+        const s = stepIdx % 32;
+        bassSynth.triggerAttackRelease(bassNotes[s], '16n', time);
+
+        const org = organRiff[s];
+        if (org) {
+          organSynth.triggerAttackRelease(org, '8n', time);
+        }
+
+        if (s % 4 === 0) {
+          kickSynth.triggerAttackRelease('C1', '8n', time);
+        } else if (s % 4 === 2) {
+          snareSynth.triggerAttackRelease('16n', time);
+        }
+
+        stepIdx++;
+      }, '8n');
+    }
+
+    function updateEngineAudio(speedKmh, nitroActive) {
+      if (!appState.audioEnabled || !audioInitialized || !engineOsc || !engineGain) return;
+      if (appState.phase !== 'RACING') {
+        engineGain.gain.rampTo(0.005, 0.1);
+        return;
+      }
+      const norm = Math.min(1, speedKmh / 350);
+      const targetFreq = 85 + norm * 240 + (nitroActive ? 55 : 0);
+      engineOsc.frequency.rampTo(targetFreq, 0.08);
+      engineFilter.frequency.rampTo(340 + norm * 1600, 0.08);
+      engineGain.gain.rampTo(0.05 + norm * 0.05, 0.1);
+    }
+
+    // =========================================================================
+    // 7. UI ACTIONS & PRE-RACE FLOW
+    // =========================================================================
+    function selectCar(brand) {
+      appState.selectedCar = brand;
+      appState.betTeam = brand;
+
+      const cIngenea = document.getElementById('card-ingenea');
+      const cIngeo = document.getElementById('card-ingeo');
+      if (cIngenea) cIngenea.className = 'team-card' + (brand === 'ingenea' ? ' is-selected-ingenea' : '');
+      if (cIngeo) cIngeo.className = 'team-card' + (brand === 'ingeo' ? ' is-selected-ingeo' : '');
+
+      const callout = document.getElementById('showroom-brand-callout');
+      if (callout) {
+        callout.textContent = brand === 'ingenea' ? 'INGENEA #07 EN EXPOSICIÓN' : 'INGEO GLOBAL #14 EN EXPOSICIÓN';
+      }
+
+      selectBetTeam(brand);
+      refreshShowroomCar();
+      updateConfigSummary();
+      savePersistedState();
+    }
+
+    function setShowroomAngle(angle) {
+      appState.showroomAngle = angle;
+      appState.showroomAutoSpin = false;
+      const spinBtn = document.getElementById('btn-autorotate');
+      if (spinBtn) spinBtn.textContent = 'Auto-Giro: OFF';
+
+      ['overview', 'wing', 'nose', 'side'].forEach(function (a) {
+        const b = document.getElementById('btn-cam-' + a);
+        if (b) b.className = 'btn' + (a === angle ? ' btn-active-cyan' : '');
+      });
+
+      if (angle === 'overview') { pointerDrag.showroomYaw = 0.65; pointerDrag.showroomPitch = 0.25; }
+      if (angle === 'wing') { pointerDrag.showroomYaw = 2.95; pointerDrag.showroomPitch = 0.22; }
+      if (angle === 'nose') { pointerDrag.showroomYaw = 0.08; pointerDrag.showroomPitch = 0.34; }
+      if (angle === 'side') { pointerDrag.showroomYaw = 1.57; pointerDrag.showroomPitch = 0.16; }
+    }
+
+    function toggleShowroomSpin() {
+      appState.showroomAutoSpin = !appState.showroomAutoSpin;
+      const spinBtn = document.getElementById('btn-autorotate');
+      if (spinBtn) spinBtn.textContent = 'Auto-Giro: ' + (appState.showroomAutoSpin ? 'ON' : 'OFF');
+    }
+
+    function setTrackMode(mode) {
+      appState.trackMode = mode;
+      const bClean = document.getElementById('btn-mode-clean');
+      const bObs = document.getElementById('btn-mode-obstacles');
+      if (bClean) bClean.className = 'btn' + (mode === 'clean' ? ' btn-active-cyan' : '');
+      if (bObs) bObs.className = 'btn' + (mode === 'obstacles' ? ' btn-active-pink' : '');
+      updateConfigSummary();
+      savePersistedState();
+    }
+
+    function setControlMode(mode) {
+      appState.controlMode = mode;
+      const bMan = document.getElementById('btn-ctrl-manual');
+      const bAi = document.getElementById('btn-ctrl-ai');
+      if (bMan) bMan.className = 'btn' + (mode === 'manual' ? ' btn-active-cyan' : '');
+      if (bAi) bAi.className = 'btn' + (mode === 'ai' ? ' btn-active-pink' : '');
+      updateConfigSummary();
+      savePersistedState();
+    }
+
+    function setTotalLaps(val) {
+      appState.totalLaps = Math.max(1, Math.min(5, parseInt(val, 10) || 2));
+      updateConfigSummary();
+      savePersistedState();
+    }
+
+    function updateConfigSummary() {
+      const teamLabel = TEAM_CONFIG[appState.selectedCar].name + ' ' + TEAM_CONFIG[appState.selectedCar].number;
+      const trackLabel = appState.trackMode === 'clean' ? 'Solo Circuito' : 'Con Obstáculos';
+      const ctrlLabel = appState.controlMode === 'manual' ? 'Manual (Flechas / Touch / Ratón)' : 'IA Ruleta (Azar)';
+      const sumEl = document.getElementById('launch-summary');
+      if (sumEl) {
+        sumEl.innerHTML = `Piloto: <strong>${teamLabel}</strong> · Pista: <strong>${trackLabel}</strong> · Control: <strong>${ctrlLabel}</strong>`;
+      }
+    }
+
+    // =========================================================================
+    // 8. BETTING MODAL
+    // =========================================================================
+    function openBetModal() {
+      const modal = document.getElementById('bet-modal');
+      const balEl = document.getElementById('modal-balance');
+      const slider = document.getElementById('bet-slider');
+      const num = document.getElementById('bet-number');
+      const err = document.getElementById('bet-error-msg');
+      if (err) err.textContent = '';
+
+      if (balEl) balEl.textContent = appState.credits;
+      if (slider) {
+        slider.max = String(appState.credits);
+        if (appState.betAmount > appState.credits) appState.betAmount = appState.credits;
+        slider.value = String(appState.betAmount);
+      }
+      if (num) {
+        num.max = String(appState.credits);
+        num.value = String(appState.betAmount);
+      }
+      selectBetTeam(appState.betTeam);
+      if (modal) modal.classList.add('is-open');
+    }
+
+    function closeBetModal() {
+      const modal = document.getElementById('bet-modal');
+      if (modal) modal.classList.remove('is-open');
+    }
+
+    function selectBetTeam(brand) {
+      appState.betTeam = brand;
+      const pIngenea = document.getElementById('bet-pick-ingenea');
+      const pIngeo = document.getElementById('bet-pick-ingeo');
+      if (pIngenea) pIngenea.className = 'team-card' + (brand === 'ingenea' ? ' is-selected-ingenea' : '');
+      if (pIngeo) pIngeo.className = 'team-card' + (brand === 'ingeo' ? ' is-selected-ingeo' : '');
+      updateBetPayoutPreview();
+    }
+
+    function syncBetFromSlider(val) {
+      const parsed = Math.max(0, Math.min(appState.credits, parseInt(val, 10) || 0));
+      appState.betAmount = parsed;
+      const num = document.getElementById('bet-number');
+      if (num) num.value = String(parsed);
+      updateBetPayoutPreview();
+    }
+
+    function syncBetFromNumber(val) {
+      const parsed = Math.max(0, Math.min(appState.credits, parseInt(val, 10) || 0));
+      appState.betAmount = parsed;
+      const slider = document.getElementById('bet-slider');
+      if (slider) slider.value = String(parsed);
+      updateBetPayoutPreview();
+    }
+
+    function setBetPreset(amount) {
+      const val = amount === 'all' ? appState.credits : Math.min(appState.credits, amount);
+      appState.betAmount = val;
+      const slider = document.getElementById('bet-slider');
+      const num = document.getElementById('bet-number');
+      if (slider) slider.value = String(val);
+      if (num) num.value = String(val);
+      updateBetPayoutPreview();
+    }
+
+    function updateBetPayoutPreview() {
+      const team = TEAM_CONFIG[appState.betTeam];
+      const payout = Math.round(appState.betAmount * team.odds);
+      const tEl = document.getElementById('bet-summary-team');
+      const pEl = document.getElementById('bet-summary-payout');
+      if (tEl) tEl.textContent = team.name;
+      if (pEl) pEl.textContent = appState.betAmount > 0 ? `${payout} GP (${team.odds}x)` : '0 GP (Modo Práctica)';
+    }
+
+    function confirmBetAndStartRace() {
+      const err = document.getElementById('bet-error-msg');
+      if (appState.betAmount < 0 || appState.betAmount > appState.credits) {
+        if (err) err.textContent = 'El monto debe estar entre 0 y tu saldo disponible.';
+        return;
+      }
+      closeBetModal();
+      startRaceSequence();
+    }
+
+    // =========================================================================
+    // 9. RACE LIFECYCLE, COUNTDOWN & PHYSICS LOOP
+    // =========================================================================
+    let raceStartTimestamp = 0;
+    let lastFrameTime = performance.now();
+    let rouletteTimer = 0;
+    let countdownTimers = [];
+    let lastSectorDisplayed = '';
+
+    function clearCountdownTimers() {
+      countdownTimers.forEach(function (id) { clearTimeout(id); });
+      countdownTimers = [];
+    }
+
+    function startRaceSequence() {
+      clearCountdownTimers();
+      closeVictoryModal();
+
+      // Switch 3D Stage from Showroom to Rosario Circuit
+      appState.phase = 'COUNTDOWN';
+      if (showroomStageGroup) showroomStageGroup.visible = false;
+      if (raceWorldGroup) raceWorldGroup.visible = true;
+
+      const prePanel = document.getElementById('pre-race-panel');
+      if (prePanel) prePanel.classList.add('is-hidden');
+
+      const shControls = document.getElementById('showroom-controls');
+      if (shControls) shControls.classList.add('is-hidden');
+
+      const touchCtrl = document.getElementById('race-touch-controls');
+      if (touchCtrl) {
+        if (appState.controlMode === 'manual') touchCtrl.classList.add('is-visible');
+        else touchCtrl.classList.remove('is-visible');
+      }
+
+      ['race-lap-badge', 'race-pos-badge', 'cam-cycle-btn', 'drive-toggle-btn'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('is-hidden');
+      });
+
+      const rouletteBadge = document.getElementById('roulette-badge');
+      if (rouletteBadge) {
+        if (appState.controlMode === 'ai') rouletteBadge.classList.remove('is-hidden');
+        else rouletteBadge.classList.add('is-hidden');
+      }
+
+      const stageBadge = document.getElementById('stage-mode-badge');
+      if (stageBadge) {
+        stageBadge.textContent = appState.trackMode === 'obstacles' ? 'PISTA: CON OBSTÁCULOS' : 'PISTA: SOLO CIRCUITO';
+      }
+
+      const driveLabel = document.getElementById('drive-mode-hud-label');
+      if (driveLabel) {
+        driveLabel.textContent = appState.controlMode === 'manual' ? 'Modo: Manual' : 'Modo: IA Ruleta';
+      }
+
+      const betStatusEl = document.getElementById('tel-bet-status');
+      if (betStatusEl) {
+        betStatusEl.textContent = appState.betAmount > 0
+          ? `Apuesta: ${appState.betAmount} GP a ${TEAM_CONFIG[appState.betTeam].name}`
+          : 'Sin apuesta activa';
+      }
+
+      // Reset both cars on grid just behind s = 0
+      resetCarsForGrid();
+      spawnTrackObstacles();
+
+      // F1 5-Light Countdown
+      const banner = document.getElementById('countdown-banner');
+      const cText = document.getElementById('countdown-text');
+      if (banner) banner.classList.add('is-visible');
+      if (cText) cText.textContent = 'EN GRILLA · ROSARIO GP';
+
+      for (let i = 1; i <= 5; i++) {
+        const l = document.getElementById('light-' + i);
+        if (l) l.className = 'start-light';
+      }
+
+      for (let i = 1; i <= 5; i++) {
+        countdownTimers.push(setTimeout(function () {
+          const l = document.getElementById('light-' + i);
+          if (l) l.classList.add('is-red');
+        }, i * 420));
+      }
+
+      countdownTimers.push(setTimeout(function () {
+        for (let i = 1; i <= 5; i++) {
+          const l = document.getElementById('light-' + i);
+          if (l) l.className = 'start-light is-green';
+        }
+        if (cText) cText.textContent = '¡LARGADA!';
+        appState.phase = 'RACING';
+        raceStartTimestamp = performance.now();
+        raceCars.ingenea.lapStartMs = raceStartTimestamp;
+        raceCars.ingeo.lapStartMs = raceStartTimestamp;
+        rouletteTimer = 0;
+
+        countdownTimers.push(setTimeout(function () {
+          if (banner) banner.classList.remove('is-visible');
+        }, 700));
+      }, 2500));
+    }
+
+    function resetCarsForGrid() {
+      const pIsIngenea = appState.selectedCar === 'ingenea';
+      Object.assign(raceCars.ingenea, {
+        s: pIsIngenea ? 0.995 : 0.991,
+        lane: -3.2,
+        speed: 0,
+        lap: 1,
+        lapStartMs: 0,
+        bestLapMs: null,
+        finished: false,
+        finishTimeMs: 0,
+        topSpeed: 0,
+        nitro: 100,
+        nitroActive: false,
+        aiBoost: 1.0,
+        aiTargetLane: -3.2,
+        obstaclesHit: 0,
+        obstaclesDodged: 0
+      });
+      Object.assign(raceCars.ingeo, {
+        s: pIsIngenea ? 0.991 : 0.995,
+        lane: 3.2,
+        speed: 0,
+        lap: 1,
+        lapStartMs: 0,
+        bestLapMs: null,
+        finished: false,
+        finishTimeMs: 0,
+        topSpeed: 0,
+        nitro: 100,
+        nitroActive: false,
+        aiBoost: 1.0,
+        aiTargetLane: 3.2,
+        obstaclesHit: 0,
+        obstaclesDodged: 0
+      });
+      placeCarOnSpline(raceCars.ingenea, 0);
+      placeCarOnSpline(raceCars.ingeo, 0);
+    }
+
+    function returnToShowroom() {
+      clearCountdownTimers();
+      closeVictoryModal();
+      closeBetModal();
+
+      appState.phase = 'SHOWROOM';
+      if (showroomStageGroup) showroomStageGroup.visible = true;
+      if (raceWorldGroup) raceWorldGroup.visible = false;
+
+      const prePanel = document.getElementById('pre-race-panel');
+      if (prePanel) prePanel.classList.remove('is-hidden');
+
+      const shControls = document.getElementById('showroom-controls');
+      if (shControls) shControls.classList.remove('is-hidden');
+
+      const touchCtrl = document.getElementById('race-touch-controls');
+      if (touchCtrl) touchCtrl.classList.remove('is-visible');
+
+      const banner = document.getElementById('countdown-banner');
+      if (banner) banner.classList.remove('is-visible');
+
+      ['race-lap-badge', 'race-pos-badge', 'roulette-badge', 'cam-cycle-btn', 'drive-toggle-btn'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('is-hidden');
+      });
+
+      const stageBadge = document.getElementById('stage-mode-badge');
+      if (stageBadge) stageBadge.textContent = 'SHOWROOM 3D · ROTACIÓN LIBRE';
+
+      updateEngineAudio(0, false);
+    }
+
+    function rematchRace() {
+      closeVictoryModal();
+      openBetModal();
+    }
+
+    function cycleRaceCamera() {
+      appState.raceCamMode = (appState.raceCamMode + 1) % 3;
+      const labels = ['Cámara: Persecución [C]', 'Cámara: T-Cam Onboard [C]', 'Cámara: Satélite Costanera [C]'];
+      const el = document.getElementById('cam-label');
+      if (el) el.textContent = labels[appState.raceCamMode];
+    }
+
+    function toggleDrivingModeInRace() {
+      appState.controlMode = appState.controlMode === 'manual' ? 'ai' : 'manual';
+      setControlMode(appState.controlMode);
+      const driveLabel = document.getElementById('drive-mode-hud-label');
+      if (driveLabel) {
+        driveLabel.textContent = appState.controlMode === 'manual' ? 'Modo: Manual' : 'Modo: IA Ruleta';
+      }
+      const touchCtrl = document.getElementById('race-touch-controls');
+      const rBadge = document.getElementById('roulette-badge');
+      if (appState.controlMode === 'manual') {
+        if (touchCtrl) touchCtrl.classList.add('is-visible');
+        if (rBadge) rBadge.classList.add('is-hidden');
+      } else {
+        if (touchCtrl) touchCtrl.classList.remove('is-visible');
+        if (rBadge) rBadge.classList.remove('is-hidden');
+      }
+    }
+
+    function placeCarOnSpline(car, dt) {
+      if (!car || !trackCurve) return;
+      const sNorm = ((car.s % 1) + 1) % 1;
+      const p = trackCurve.getPointAt(sNorm);
+      const tangent = trackCurve.getTangentAt(sNorm).normalize();
+      const rx = -tangent.z;
+      const rz = tangent.x;
+      const wx = p.x + rx * car.lane;
+      const wz = p.z + rz * car.lane;
+      car.posX = wx;
+      car.posZ = wz;
+
+      if (!car.mesh || typeof THREE === 'undefined') return;
+      car.mesh.position.set(wx, 0, wz);
+      car.mesh.lookAt(new THREE.Vector3(wx + tangent.x, 0, wz + tangent.z));
+
+      // Spin wheels
+      const wheels = car.mesh.userData.wheels || [];
+      wheels.forEach(function (w) {
+        w.rotation.x += (car.speed / 3.6) * dt * 1.4;
+      });
+
+      // Nitro Flame
+      const flame = car.mesh.userData.nitroFlame;
+      if (flame) {
+        flame.material.opacity = car.nitroActive ? 0.85 : 0.0;
+        flame.scale.set(1, car.nitroActive ? (0.9 + Math.random() * 0.45) : 0.1, 1);
+      }
+    }
+
+    function updateCarPhysics(car, isPlayerControlled, dt, now) {
+      if (car.finished) {
+        car.speed = Math.max(0, car.speed - 95 * dt);
+        car.nitroActive = false;
+        const ds = (car.speed / 3.6) * dt / trackLengthMeters;
+        car.s += ds;
+        placeCarOnSpline(car, dt);
+        return;
+      }
+
+      const cfg = TEAM_CONFIG[car.id];
+      let throttle = 0;
+      let steerInput = 0;
+      let wantNitro = false;
+
+      if (isPlayerControlled) {
+        const upKey = keysPressed['ArrowUp'] || keysPressed['KeyW'] || touchState.gas;
+        const downKey = keysPressed['ArrowDown'] || keysPressed['KeyS'] || touchState.brake;
+        const leftKey = keysPressed['ArrowLeft'] || keysPressed['KeyA'] || touchState.left;
+        const rightKey = keysPressed['ArrowRight'] || keysPressed['KeyD'] || touchState.right;
+        wantNitro = keysPressed['Space'] || keysPressed['KeyF'] || touchState.nitro;
+
+        // If dragging mouse on canvas, allow smooth auto-throttle while steering
+        if (pointerDrag.active) {
+          throttle = 0.92;
+          steerInput = pointerDrag.deltaX;
+        } else {
+          throttle = upKey ? 1 : (downKey ? -0.8 : 0.05);
+          if (leftKey) steerInput -= 1;
+          if (rightKey) steerInput += 1;
+        }
+      } else {
+        // AI Driver + Obstacle Avoidance + Roulette Variance
+        throttle = 0.95;
+        let avoidLane = car.aiTargetLane;
+
+        if (appState.trackMode === 'obstacles') {
+          for (let i = 0; i < activeObstacles.length; i++) {
+            const obs = activeObstacles[i];
+            let dS = obs.s - (car.s % 1);
+            if (dS < 0) dS += 1;
+            if (dS > 0 && dS < 0.035 && Math.abs(obs.lane - car.lane) < 2.6) {
+              avoidLane = obs.lane > 0 ? -4.8 : 4.8;
+              break;
+            }
+          }
+        }
+
+        const diff = avoidLane - car.lane;
+        steerInput = Math.max(-1, Math.min(1, diff * 0.55));
+        wantNitro = car.nitro > 45 && car.aiBoost > 1.03;
+      }
+
+      // Nitro logic
+      if (wantNitro && car.nitro > 4) {
+        car.nitroActive = true;
+        car.nitro = Math.max(0, car.nitro - 28 * dt);
+      } else {
+        car.nitroActive = false;
+        car.nitro = Math.min(100, car.nitro + 8.5 * dt);
+      }
+
+      const maxSpd = cfg.baseSpeed * (car.nitroActive ? 1.14 : 1.0) * (isPlayerControlled ? 1.0 : car.aiBoost);
+
+      if (throttle > 0.1) {
+        car.speed += cfg.accel * throttle * (car.nitroActive ? 1.35 : 1.0) * dt;
+      } else if (throttle < 0) {
+        car.speed += 120 * throttle * dt;
+      } else {
+        car.speed -= 28 * dt;
+      }
+
+      car.speed = Math.max(25, Math.min(maxSpd, car.speed));
+      if (car.speed > car.topSpeed) car.topSpeed = car.speed;
+
+      // Lateral steering
+      const steerRate = 12.5 * cfg.handling;
+      car.lane += steerInput * steerRate * dt;
+      if (car.lane < -7.6) { car.lane = -7.6; car.speed *= 0.992; }
+      if (car.lane >  7.6) { car.lane =  7.6; car.speed *= 0.992; }
+
+      // Obstacle collisions
+      if (appState.trackMode === 'obstacles') {
+        const sMod = ((car.s % 1) + 1) % 1;
+        for (let i = 0; i < activeObstacles.length; i++) {
+          const obs = activeObstacles[i];
+          if (obs.cooldown > 0) obs.cooldown -= dt;
+
+          let dsObs = Math.abs(sMod - obs.s);
+          if (dsObs > 0.5) dsObs = 1 - dsObs;
+
+          if (dsObs < 0.0038 && Math.abs(car.lane - obs.lane) < 1.65 && obs.cooldown <= 0) {
+            car.speed = Math.max(65, car.speed * 0.58);
+            car.obstaclesHit += 1;
+            obs.cooldown = 1.6;
+          } else if (car.id === appState.selectedCar && dsObs < 0.004 && Math.abs(car.lane - obs.lane) >= 1.65 && !obs.passedByPlayer) {
+            obs.passedByPlayer = true;
+            car.obstaclesDodged += 1;
+          }
+        }
+      }
+
+      // Advance along spline & check lap completion
+      const prevLapIdx = Math.floor(car.s);
+      const ds = (car.speed / 3.6) * dt / trackLengthMeters;
+      car.s += ds;
+      const newLapIdx = Math.floor(car.s);
+
+      if (newLapIdx > prevLapIdx && car.s > 0.5) {
+        const lapDuration = now - car.lapStartMs;
+        if (lapDuration > 4000) {
+          if (car.bestLapMs === null || lapDuration < car.bestLapMs) {
+            car.bestLapMs = lapDuration;
+          }
+        }
+        car.lapStartMs = now;
+
+        if (car.lap >= appState.totalLaps) {
+          car.finished = true;
+          car.finishTimeMs = now - raceStartTimestamp;
+          checkRaceFinish();
+        } else {
+          car.lap += 1;
+        }
+      }
+
+      placeCarOnSpline(car, dt);
+    }
+
+    function updateRouletteAI(dt) {
+      rouletteTimer += dt;
+      if (rouletteTimer < 2.2) return;
+      rouletteTimer = 0;
+
+      // Random roulette twist for unpredictable exciting racing!
+      const roll = Math.random();
+      const badge = document.getElementById('roulette-badge');
+
+      if (roll < 0.36) {
+        raceCars.ingenea.aiBoost = 1.07;
+        raceCars.ingeo.aiBoost = 0.96;
+        raceCars.ingenea.aiTargetLane = (Math.random() - 0.5) * 8;
+        if (badge) badge.textContent = 'RULETA IA: TURBO INGENEA (+7%)';
+      } else if (roll < 0.72) {
+        raceCars.ingeo.aiBoost = 1.07;
+        raceCars.ingenea.aiBoost = 0.96;
+        raceCars.ingeo.aiTargetLane = (Math.random() - 0.5) * 8;
+        if (badge) badge.textContent = 'RULETA IA: TURBO INGEO (+7%)';
+      } else {
+        raceCars.ingenea.aiBoost = 1.02;
+        raceCars.ingeo.aiBoost = 1.02;
+        raceCars.ingenea.aiTargetLane = -3.0;
+        raceCars.ingeo.aiTargetLane = 3.0;
+        if (badge) badge.textContent = 'RULETA IA: DUELO PAREJO';
+      }
+    }
+
+    function checkRaceFinish() {
+      const c1 = raceCars.ingenea;
+      const c2 = raceCars.ingeo;
+      if (!c1.finished && !c2.finished) return;
+      if (appState.phase === 'FINISHED') return;
+
+      // Finish immediately when first car crosses the final checkered flag!
+      appState.phase = 'FINISHED';
+      const winner = c1.finished ? c1 : c2;
+      const playerCar = raceCars[appState.selectedCar];
+
+      // Resolve Bet
+      let betMsg = 'Sin apuesta activa en esta carrera.';
+      if (appState.betAmount > 0) {
+        if (winner.id === appState.betTeam) {
+          const profit = Math.round(appState.betAmount * (TEAM_CONFIG[winner.id].odds - 1));
+          appState.credits += profit;
+          betMsg = `¡Apuesta Ganada! +${profit} GP netos (${TEAM_CONFIG[winner.id].odds}x)`;
+        } else {
+          appState.credits = Math.max(0, appState.credits - appState.betAmount);
+          betMsg = `Apuesta Perdida (-${appState.betAmount} GP). Ganó ${TEAM_CONFIG[winner.id].name}.`;
+        }
+      }
+
+      // Update History
+      appState.history.races += 1;
+      if (winner.id === 'ingenea') appState.history.ingeneaWins += 1;
+      else appState.history.ingeoWins += 1;
+
+      const bestLap = playerCar.bestLapMs || winner.bestLapMs || winner.finishTimeMs;
+      if (appState.history.bestLapMs === null || bestLap < appState.history.bestLapMs) {
+        appState.history.bestLapMs = bestLap;
+      }
+
+      updateCreditsAndHistoryUI();
+      savePersistedState();
+      showVictoryModal(winner, playerCar, betMsg);
+    }
+
+    function formatMs(ms) {
+      if (ms === null || ms === undefined || !isFinite(ms)) return '--:--.--';
+      const totalSec = ms / 1000;
+      const mins = Math.floor(totalSec / 60);
+      const secs = (totalSec % 60).toFixed(2).padStart(5, '0');
+      return String(mins).padStart(2, '0') + ':' + secs;
+    }
+
+    function showVictoryModal(winner, playerCar, betMsg) {
+      const modal = document.getElementById('victory-modal');
+      const vTitle = document.getElementById('victory-title');
+      const vBet = document.getElementById('victory-bet-headline');
+      const vBal = document.getElementById('victory-new-balance');
+
+      if (vTitle) vTitle.textContent = `¡Victoria de ${TEAM_CONFIG[winner.id].name} ${TEAM_CONFIG[winner.id].number}!`;
+      if (vBet) vBet.textContent = betMsg;
+      if (vBal) vBal.textContent = `${appState.credits} GP`;
+
+      const totalT = document.getElementById('stat-total-time');
+      const bestL = document.getElementById('stat-best-lap');
+      const topS = document.getElementById('stat-top-speed');
+      const obsS = document.getElementById('stat-obstacles');
+
+      const finalTime = winner.finishTimeMs || (performance.now() - raceStartTimestamp);
+      const bestLap = playerCar.bestLapMs || finalTime / appState.totalLaps;
+
+      if (totalT) totalT.textContent = formatMs(finalTime);
+      if (bestL) bestL.textContent = formatMs(bestLap);
+      if (topS) topS.textContent = `${Math.round(playerCar.topSpeed)} km/h`;
+      if (obsS) obsS.textContent = `${playerCar.obstaclesDodged} / ${playerCar.obstaclesHit}`;
+
+      // Compose LinkedIn Post
+      const liBox = document.getElementById('linkedin-post-text');
+      const trackModeTxt = appState.trackMode === 'obstacles' ? 'Con Obstáculos Dinámicos' : 'Solo Circuito';
+      const postText =
+        `🏁 ¡Bandera a cuadros en el Gran Premio Rosario F1 (Costanera del Paraná)! 🇦🇷\n\n` +
+        `🏆 Ganador: ${TEAM_CONFIG[winner.id].name} (${TEAM_CONFIG[winner.id].number})\n` +
+        `⚡ Velocidad Punta: ${Math.round(playerCar.topSpeed)} km/h | Mejor Vuelta: ${formatMs(bestLap)}\n` +
+        `🛰️ Telemetría GPS Satelital: Monumento a la Bandera · Parque de España · Silos Davis\n` +
+        `🎮 Modalidad: ${trackModeTxt} (${appState.totalLaps} vueltas)\n` +
+        `🎟️ ${betMsg}\n\n` +
+        `Un duelo de ingeniería y velocidad entre INGENEA e INGEO GLOBAL por las calles de Rosario. ¿Quién se anima a mejorar este tiempo?\n` +
+        `#GranPremioRosario #F1 #Rosario #INGENEA #INGEOGLOBAL #Telemetría`;
+      if (liBox) liBox.value = postText;
+
+      const copyMsg = document.getElementById('copy-status-msg');
+      if (copyMsg) copyMsg.textContent = 'Copiá este resumen y pegalo en linkedin.com para compartir tu carrera.';
+
+      if (modal) modal.classList.add('is-open');
+    }
+
+    function closeVictoryModal() {
+      const modal = document.getElementById('victory-modal');
+      if (modal) modal.classList.remove('is-open');
+    }
+
+    async function copyLinkedInPost() {
+      const box = document.getElementById('linkedin-post-text');
+      const msg = document.getElementById('copy-status-msg');
+      if (!box) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(box.value);
+        } else {
+          box.select();
+          document.execCommand('copy');
+        }
+        if (msg) msg.textContent = '¡Texto copiado! Abrí linkedin.com, iniciá una publicación y pegalo.';
+      } catch (e) {
+        box.select();
+        if (msg) msg.textContent = 'Texto seleccionado: presioná Ctrl+C / Cmd+C y pegalo en linkedin.com.';
+      }
+    }
+
+    function exportTelemetryCSV() {
+      const def = { lap: 1, topSpeed: 0, bestLapMs: 0, obstaclesDodged: 0, obstaclesHit: 0 };
+      const c1 = raceCars.ingenea || def;
+      const c2 = raceCars.ingeo || def;
+      const csv =
+        'Escuderia,Vuelta,Velocidad_Punta_kmh,Mejor_Vuelta_ms,Obstaculos_Esquivados,Impactos\n' +
+        `INGENEA,${c1.lap},${Math.round(c1.topSpeed)},${Math.round(c1.bestLapMs || 0)},${c1.obstaclesDodged},${c1.obstaclesHit}\n` +
+        `INGEO GLOBAL,${c2.lap},${Math.round(c2.topSpeed)},${Math.round(c2.bestLapMs || 0)},${c2.obstaclesDodged},${c2.obstaclesHit}\n`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'telemetria_rosario_f1.csv'
+        });
+      }
+    }
+
+    // =========================================================================
+    // 10. MAIN RENDER & TELEMETRY ANIMATION LOOP
+    // =========================================================================
+    let animFrameId = null;
+
+    function updateTelemetryHUD(now) {
+      const player = raceCars[appState.selectedCar];
+      const rival = raceCars[appState.selectedCar === 'ingenea' ? 'ingeo' : 'ingenea'];
+      if (!player || !rival) return;
+
+      const sNorm = ((player.s % 1) + 1) % 1;
+      const gps = getRosarioGPS(sNorm);
+
+      const coordsEl = document.getElementById('gps-coords');
+      const sectorEl = document.getElementById('gps-sector');
+      if (coordsEl) coordsEl.textContent = `${gps.lat.toFixed(5)}° S, ${gps.lon.toFixed(5)}° W`;
+      if (sectorEl) sectorEl.textContent = gps.sector;
+
+      if (appState.phase === 'RACING' && gps.sector !== lastSectorDisplayed) {
+        lastSectorDisplayed = gps.sector;
+        const toast = document.getElementById('sector-toast');
+        if (toast) {
+          toast.textContent = gps.sector;
+          toast.classList.add('is-visible');
+          setTimeout(function () { toast.classList.remove('is-visible'); }, 2100);
+        }
+      }
+
+      const spd = Math.round(player.speed);
+      const gear = spd < 45 ? 1 : Math.min(8, Math.floor(spd / 42) + 1);
+      const rpm = 4200 + Math.round(((spd % 42) / 42) * 7800);
+
+      const spdEl = document.getElementById('tel-speed');
+      const gearEl = document.getElementById('tel-gear');
+      const nitroEl = document.getElementById('tel-nitro');
+      const nitroStateEl = document.getElementById('tel-nitro-state');
+      const lapEl = document.getElementById('tel-laptime');
+      const bestEl = document.getElementById('tel-bestlap');
+      const gapEl = document.getElementById('tel-gap');
+
+      if (spdEl) spdEl.textContent = `${spd} km/h`;
+      if (gearEl) gearEl.textContent = `Marcha: ${appState.phase === 'RACING' ? gear : 'N'} · ${rpm.toLocaleString()} RPM`;
+      if (nitroEl) nitroEl.textContent = `${Math.round(player.nitro)}%`;
+      if (nitroStateEl) nitroStateEl.textContent = player.nitroActive ? 'NITRO ACTIVO' : 'Listo [Tecla F]';
+
+      if (appState.phase === 'RACING') {
+        const curLapMs = now - player.lapStartMs;
+        if (lapEl) lapEl.textContent = formatMs(curLapMs);
+      }
+      if (bestEl) bestEl.textContent = `Mejor: ${formatMs(player.bestLapMs)}`;
+
+      // Gap & Positions
+      const pProgress = player.lap + (((player.s % 1) + 1) % 1);
+      const rProgress = rival.lap + (((rival.s % 1) + 1) % 1);
+      const distGapMeters = (pProgress - rProgress) * trackLengthMeters;
+      const gapSec = distGapMeters / 72;
+      if (gapEl) {
+        gapEl.textContent = (gapSec >= 0 ? '+' : '') + gapSec.toFixed(2) + ' s';
+      }
+
+      const playerAhead = pProgress >= rProgress;
+      const posBadge = document.getElementById('race-pos-badge');
+      const lapBadge = document.getElementById('race-lap-badge');
+      if (posBadge) posBadge.textContent = playerAhead ? 'POSICIÓN P1' : 'POSICIÓN P2';
+      if (lapBadge) lapBadge.textContent = `VUELTA ${Math.min(player.lap, appState.totalLaps)} / ${appState.totalLaps}`;
+
+      // Table rows sorted by position
+      const first = playerAhead ? player : rival;
+      const second = playerAhead ? rival : player;
+      const n1 = document.getElementById('tbl-name-1');
+      const s1 = document.getElementById('tbl-spd-1');
+      const l1 = document.getElementById('tbl-lap-1');
+      const n2 = document.getElementById('tbl-name-2');
+      const s2 = document.getElementById('tbl-spd-2');
+      const l2 = document.getElementById('tbl-lap-2');
+      if (n1) n1.textContent = TEAM_CONFIG[first.id].name;
+      if (s1) s1.textContent = `${Math.round(first.speed)} km/h`;
+      if (l1) l1.textContent = `${Math.min(first.lap, appState.totalLaps)}/${appState.totalLaps}`;
+      if (n2) n2.textContent = TEAM_CONFIG[second.id].name;
+      if (s2) s2.textContent = `${Math.round(second.speed)} km/h`;
+      if (l2) l2.textContent = `${Math.min(second.lap, appState.totalLaps)}/${appState.totalLaps}`;
+
+      // Minimap dots
+      const dotIngenea = document.getElementById('minimap-car-ingenea');
+      const dotIngeo = document.getElementById('minimap-car-ingeo');
+      if (dotIngenea && raceCars.ingenea) {
+        const m1 = worldToMinimap(raceCars.ingenea.posX, raceCars.ingenea.posZ);
+        dotIngenea.setAttribute('cx', m1.x.toFixed(1));
+        dotIngenea.setAttribute('cy', m1.y.toFixed(1));
+      }
+      if (dotIngeo && raceCars.ingeo) {
+        const m2 = worldToMinimap(raceCars.ingeo.posX, raceCars.ingeo.posZ);
+        dotIngeo.setAttribute('cx', m2.x.toFixed(1));
+        dotIngeo.setAttribute('cy', m2.y.toFixed(1));
+      }
+    }
+
+    function render2DFallback() {
+      const ctx = fallbackCtx2d;
+      if (!ctx) return;
+      const w = ctx.canvas.width || 640;
+      const h = ctx.canvas.height || 480;
+      ctx.fillStyle = getToken('--scene-sky-top', '#090d1a');
+      ctx.fillRect(0, 0, w, h);
+
+      if (appState.phase === 'SHOWROOM') {
+        const isIngenea = appState.selectedCar === 'ingenea';
+        const primary = isIngenea ? getToken('--brand-ingenea-navy', '#0a2240') : getToken('--brand-ingeo-red', '#e11d2a');
+        const accent = isIngenea ? getToken('--brand-ingenea-cyan', '#00d4e5') : getToken('--brand-ingeo-black', '#111317');
+        const white = getToken('--brand-ingenea-white', '#ffffff');
+
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.strokeStyle = isIngenea ? getToken('--secondary', '#00ffcc') : getToken('--primary', '#ff2d78');
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(0, 38, 170, 56, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.rotate(Math.sin(pointerDrag.showroomYaw) * 0.28);
+        ctx.fillStyle = primary;
+        ctx.fillRect(-130, -24, 260, 48);
+        ctx.fillStyle = accent;
+        ctx.fillRect(-155, -42, 32, 84);
+        ctx.fillRect(110, -48, 28, 96);
+        ctx.fillStyle = white;
+        ctx.font = 'bold 20px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(isIngenea ? 'INGENEA #07' : 'INGEO GLOBAL #14', 0, 0);
+        ctx.restore();
+      } else if (trackCurve) {
+        // 2D Tactical Costanera Track view when WebGL is unavailable
+        const scale = Math.min(w, h) / 480;
+        ctx.save();
+        ctx.translate(w * 0.45, h * 0.5);
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = getToken('--scene-parana-water', '#0d2b3e');
+        ctx.fillRect(130, -260, 260, 520);
+
+        ctx.strokeStyle = getToken('--scene-asphalt', '#1b1d26');
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const p = trackCurve.getPointAt((i % 120) / 120);
+          if (i === 0) ctx.moveTo(p.x, p.z);
+          else ctx.lineTo(p.x, p.z);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        [raceCars.ingenea, raceCars.ingeo].forEach(function (car) {
+          if (!car) return;
+          ctx.fillStyle = car.id === 'ingenea' ? getToken('--secondary', '#00ffcc') : getToken('--primary', '#ff2d78');
+          ctx.beginPath();
+          ctx.arc(car.posX, car.posZ, 7, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+    }
+
+    function animateLoop(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+      lastFrameTime = now;
+
+      if (appState.phase === 'SHOWROOM') {
+        if (appState.showroomAutoSpin) {
+          pointerDrag.showroomYaw += dt * 0.48;
+        }
+        if (camera) {
+          const radius = appState.showroomAngle === 'wing' ? 5.2 : (appState.showroomAngle === 'nose' ? 4.6 : 6.4);
+          const camX = Math.sin(pointerDrag.showroomYaw) * radius;
+          const camZ = Math.cos(pointerDrag.showroomYaw) * radius;
+          const camY = 1.45 + Math.sin(pointerDrag.showroomPitch) * 2.2;
+          camera.position.set(camX, camY, camZ);
+          camera.lookAt(0, 0.65, 0);
+        }
+      } else {
+        // Animate waving Argentine Flag & Paraná Water shimmer
+        if (flagMesh) {
+          flagMesh.rotation.y = Math.sin(now * 0.004) * 0.16;
+        }
+        if (waterPlane) {
+          waterPlane.position.y = -0.02 + Math.sin(now * 0.0015) * 0.05;
+        }
+
+        if (appState.phase === 'RACING') {
+          if (appState.controlMode === 'ai') {
+            updateRouletteAI(dt);
+          }
+
+          // Move dynamic traffic obstacles
+          if (appState.trackMode === 'obstacles') {
+            activeObstacles.forEach(function (obs) {
+              if (obs.type === 'traffic') {
+                obs.s = (obs.s + (obs.speed / 3.6) * dt / trackLengthMeters) % 1;
+              }
+            });
+            positionObstaclesIn3D();
+          }
+
+          const isPlayerManual = appState.controlMode === 'manual';
+          updateCarPhysics(raceCars.ingenea, isPlayerManual && appState.selectedCar === 'ingenea', dt, now);
+          updateCarPhysics(raceCars.ingeo, isPlayerManual && appState.selectedCar === 'ingeo', dt, now);
+        }
+
+        // Position Race Camera
+        const focusCar = raceCars[appState.selectedCar];
+        if (focusCar) {
+          if (camera && focusCar.mesh && trackCurve) {
+            const sNorm = ((focusCar.s % 1) + 1) % 1;
+            const tangent = trackCurve.getTangentAt(sNorm).normalize();
+            const pos = focusCar.mesh.position;
+
+            if (appState.raceCamMode === 0) {
+              const camTarget = pos.clone().addScaledVector(tangent, -9.2);
+              camTarget.y += 3.6;
+              camera.position.lerp(camTarget, 0.18);
+              camera.lookAt(pos.clone().addScaledVector(tangent, 12).add(new THREE.Vector3(0, 1.1, 0)));
+            } else if (appState.raceCamMode === 1) {
+              const camPos = pos.clone().addScaledVector(tangent, -0.6).add(new THREE.Vector3(0, 1.75, 0));
+              camera.position.copy(camPos);
+              camera.lookAt(pos.clone().addScaledVector(tangent, 22).add(new THREE.Vector3(0, 0.85, 0)));
+            } else {
+              const camPos = pos.clone().addScaledVector(tangent, -18).add(new THREE.Vector3(12, 22, 0));
+              camera.position.lerp(camPos, 0.1);
+              camera.lookAt(pos);
+            }
+          }
+          updateEngineAudio(focusCar.speed, focusCar.nitroActive);
+        }
+
+        updateTelemetryHUD(now);
+      }
+
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
+      } else if (fallbackCtx2d) {
+        render2DFallback();
+      }
+
+      animFrameId = requestAnimationFrame(animateLoop);
+    }
+
+    // =========================================================================
+    // 11. STATE PERSISTENCE (notebookAppApi) & INIT
+    // =========================================================================
+    function updateCreditsAndHistoryUI() {
+      const cVal = document.getElementById('credits-value');
+      if (cVal) cVal.textContent = String(appState.credits);
+
+      const hR = document.getElementById('hist-races');
+      const h1 = document.getElementById('hist-ingenea');
+      const h2 = document.getElementById('hist-ingeo');
+      const hB = document.getElementById('hist-best-lap');
+      if (hR) hR.textContent = String(appState.history.races);
+      if (h1) h1.textContent = String(appState.history.ingeneaWins);
+      if (h2) h2.textContent = String(appState.history.ingeoWins);
+      if (hB) hB.textContent = formatMs(appState.history.bestLapMs);
+    }
+
+    async function savePersistedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          selectedCar: appState.selectedCar,
+          betTeam: appState.betTeam,
+          betAmount: appState.betAmount,
+          credits: appState.credits,
+          trackMode: appState.trackMode,
+          controlMode: appState.controlMode,
+          totalLaps: appState.totalLaps,
+          history: appState.history
+        });
+      } catch (e) {
+        // Ignore transient host persistence errors
+      }
+    }
+
+    async function initApp() {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.selectedCar === 'ingenea' || saved.selectedCar === 'ingeo') appState.selectedCar = saved.selectedCar;
+            if (saved.betTeam === 'ingenea' || saved.betTeam === 'ingeo') appState.betTeam = saved.betTeam;
+            if (typeof saved.betAmount === 'number') appState.betAmount = saved.betAmount;
+            if (typeof saved.credits === 'number') appState.credits = saved.credits;
+            if (saved.trackMode === 'clean' || saved.trackMode === 'obstacles') appState.trackMode = saved.trackMode;
+            if (saved.controlMode === 'manual' || saved.controlMode === 'ai') appState.controlMode = saved.controlMode;
+            if (typeof saved.totalLaps === 'number') appState.totalLaps = saved.totalLaps;
+            if (saved.history && typeof saved.history === 'object') {
+              appState.history = Object.assign(appState.history, saved.history);
+            }
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      initThreeScene();
+      selectCar(appState.selectedCar);
+      setTrackMode(appState.trackMode);
+      setControlMode(appState.controlMode);
+      const lapsSel = document.getElementById('laps-select');
+      if (lapsSel) lapsSel.value = String(appState.totalLaps);
+      updateCreditsAndHistoryUI();
+
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      lastFrameTime = performance.now();
+      animFrameId = requestAnimationFrame(animateLoop);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
